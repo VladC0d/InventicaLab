@@ -16,9 +16,9 @@ type CommonProps = { children: ReactNode; variant?: Variant; className?: string 
 
 type ButtonProps = CommonProps &
   (
-    | { to: string; href?: never; onClick?: never; type?: never }
-    | { href: string; to?: never; onClick?: never; type?: never }
-    | { onClick?: () => void; type?: 'button' | 'submit'; to?: never; href?: never }
+    | { to: string; href?: never; onClick?: never; type?: never; disabled?: never }
+    | { href: string; to?: never; onClick?: never; type?: never; disabled?: never }
+    | { onClick?: () => void; type?: 'button' | 'submit'; disabled?: boolean; to?: never; href?: never }
   )
 
 /** Buton unic pentru tot site-ul: link intern (`to`), link extern (`href`) sau buton. */
@@ -45,7 +45,12 @@ export default function Button({ children, variant = 'primary', className, ...pr
     )
   }
   return (
-    <button type={props.type ?? 'button'} onClick={props.onClick} className={classes}>
+    <button
+      type={props.type ?? 'button'}
+      onClick={props.onClick}
+      disabled={props.disabled}
+      className={`${classes} disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0`}
+    >
       {children}
     </button>
   )

@@ -5,7 +5,7 @@
  */
 import type { Accent } from '../components/ui/accent'
 import { TBC, TODO } from './todo'
-import { organization } from './site'
+import { contact, organization } from './site'
 
 export const aboutPage = {
   intro: 'Un club de robotică din Iași în care copiii învață prin joacă, cu pași mici și idei mari.',
@@ -57,7 +57,7 @@ export const aboutPage = {
     eyebrow: 'Unde ne găsești',
     title: 'Vino să ne cunoști',
     text: 'Sediul clubului e în cartierul Nicolina. Ținem ateliere și în școlile, grădinițele și locurile partenere din Iași.',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%C8%98os.+Nicolina+15%2C+Ia%C8%99i+700788',
+    mapsUrl: contact.mapsUrl,
     venuesCta: 'Vezi toate locurile',
   },
 }

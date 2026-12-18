@@ -26,6 +26,9 @@ export const contact = {
     country: 'România',
   },
   facebook: 'https://www.facebook.com/p/InventicaLab-61576214098991/',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%C8%98os.+Nicolina+15%2C+Ia%C8%99i+700788',
+  /** Se încarcă doar după ce vizitatorul apasă „Afișează harta”. */
+  mapsEmbedUrl: 'https://www.google.com/maps?q=%C8%98os.+Nicolina+15%2C+Ia%C8%99i+700788&output=embed',
 } as const
 
 /** Organizația care coordonează clubul (din continut-sursa.md). */

@@ -64,7 +64,10 @@ La final: lista cu tot ce e `[DE COMPLETAT]`, pentru club.
 - [x] Etapa 2: Pagina Acasă (hero, De ce noi, grupe, Ne-am văzut recent, parteneri, CTA final). Meniul e hamburger în stânga sus pe toate ecranele, la cererea utilizatorului.
 - [x] Etapa 3: Despre, Programe, Competiții, Galerie, Evenimente, Întrebări
   - Galeria e un **feed** cu ultimele 20 de postări de pe Facebook (`src/content/feed.ts`, poze în `public/galerie/feed/`), la cererea utilizatorului. Restul de ~124 de postări: din exportul oficial al paginii („Descarcă informațiile tale”), făcut de un admin al clubului.
-- [ ] Etapa 4: Contact (formular, hartă, WhatsApp, GDPR). Pagina `/contact` are deocamdată doar antetul.
+- [x] Etapa 4: Contact și Confidențialitate
+  - Formular (`ContactForm`): nume părinte, telefon, email opțional, vârsta copilului (fără numele lui), program, mesaj, bifă GDPR; validare în română, sumar de erori, câmp-capcană anti-spam. `/contact?program=proba` preselectează programul.
+  - Trimitere (`formSubmit.ts`): `VITE_FORM_ENDPOINT` = adresă https → Formspree; altceva → cheie Web3Forms. Fără variabilă sau la eroare, propune trimiterea aceluiași mesaj pe WhatsApp.
+  - Harta Google se încarcă doar la cerere (`ConsentMap`). Textul politicii de confidențialitate e în `src/content/privacy.ts`, marcat `[DE CONFIRMAT]`.
 
 ### Continuare (PROMPT-continuare-InventicaLab.md)
 - [x] Pasul 1: conținutul real din `continut-sursa.md` în `src/content/*.ts`: povestea, misiunea, coordonatoarea, SISDE, grupele 4–7 / 8–13, formele de activitate (opționale, ateliere 40 lei, cluburi de vacanță, echipa de competiție), palmaresul ca cronologie, secțiunea „Romanian Traditions in Motion” cu campania, obiectivul WRO 2028 și WeDo 2027, pagina nouă `/parteneri` (locuri, parteneri, cei 8 sponsori), anunțul WRO pe Acasă. „Burnify” a fost scos.

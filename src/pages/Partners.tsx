@@ -70,7 +70,7 @@ export default function Partners() {
               <h2 className="text-3xl">{p.becomePartner.title}</h2>
               <p className="mt-3 text-lg text-white/75">{p.becomePartner.text}</p>
             </div>
-            <Button to="/contact" variant="accent">
+            <Button to="/contact?program=partener#formular" variant="accent">
               {p.becomePartner.cta}
             </Button>
           </div>

@@ -115,7 +115,7 @@ export default function Programs() {
               </p>
               <h2 className="mt-3 text-3xl md:text-4xl">{p.trial.title}</h2>
               <p className="mt-4 text-lg text-white/80">{p.trial.text}</p>
-              <Button to="/contact" variant="accent" className="mt-8">
+              <Button to="/contact?program=proba#formular" variant="accent" className="mt-8">
                 {p.trial.cta}
               </Button>
             </div>

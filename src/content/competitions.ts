@@ -22,9 +22,9 @@ export const competitionsPage = {
   intro:
     'Am început cu LEGO și am ajuns la competiții internaționale. Pe drum, copiii au învățat să lucreze în echipă, să-și gestioneze emoțiile și să-și prezinte proiectele în fața unui juriu.',
   stats: [
-    { value: '7', label: 'premii pe podium în 2025–2026' },
+    { value: '8', label: 'premii pe podium' },
     { value: '3', label: 'țări în care am concurat: România, Grecia, India' },
-    { value: '6.000 km', label: 'de la Iași până la WRO India' },
+    { value: '5.679 km', label: 'de la Iași până la WRO India, toți adoptați' },
   ],
   whyCompete: {
     eyebrow: 'De ce participăm',
@@ -78,6 +78,12 @@ export const competitionsPage = {
         location: 'Grecia',
         awards: [{ place: 1, category: 'Girling' }],
       },
+      {
+        year: TBC,
+        title: 'MakeX',
+        location: `Locul: ${TBC}`,
+        awards: [{ place: 1, category: 'MakeX' }],
+      },
     ] satisfies Milestone[],
   },
   wro: {
@@ -98,22 +104,40 @@ export const competitionsPage = {
         'Standul nostru a fost elegant, tradițional și autentic și a avut mulți vizitatori. Roboții care au dus tradițiile românești în India prin dans au fost printre cele mai apreciate proiecte. Copiii au trecut prin patru runde de jurizare.',
     },
     campaign: {
-      title: 'Adoptă 1 km până în India',
+      title: '5.679 de kilometri adoptați',
       text:
-        'Drumul până în India l-am construit împreună cu părinții, prietenii și sponsorii noștri: 1 km = 50 lei. Mulțumim tuturor celor care au adoptat un kilometru!',
-      raised: 9850,
-      goal: 14400,
-      currency: '€',
+        'Drumul de la Iași la Hyderabad l-am construit împreună cu o întreagă comunitate: părinți, prieteni și sponsori. Fiecare kilometru adoptat a costat 50 lei. La InventicaLab, copiii se pregătesc pentru competiții, dar mai ales pentru viață.',
+      adopted: 5679,
+      total: 5679,
+      unit: 'km',
+      completeLabel: 'toți adoptați',
+      progressLabel: 'Kilometri adoptați în campania „Adoptă 1 km până în India”',
+      filmCta: 'Vezi filmul călătoriei',
+      filmUrl: 'https://youtu.be/JJLxF_8HU1s',
       sponsorsCta: 'Vezi sponsorii WRO 2026',
     },
   },
   next: {
     eyebrow: 'Ce urmează',
     title: 'Now India. Next stop: South Africa!',
-    text: 'Următorul nostru obiectiv: finala internațională World Robot Olympiad 2028, la Cape Town.',
-    wedo: {
-      title: 'WeDo International Robotics Competition 2027',
-      text: 'InventicaLab este partener internațional și reprezentantul oficial al României la competiția online WeDo 2027, pentru copii de 5–8 și 9–12 ani.',
-    },
+    text: 'Obiectivul mare: finala internațională World Robot Olympiad 2028, la Cape Town. Până atunci:',
+    items: [
+      {
+        when: '30 ianuarie 2027',
+        title: 'FIRST LEGO League Explore: Regionala Galați',
+        text: 'Echipa InventicaLab e înscrisă și caută coechipieri de 6–10 ani pentru antrenamentele de miercuri și duminică.',
+        cta: { label: 'Vreau în echipă', to: '/contact?program=fll#formular' },
+      },
+      {
+        when: TBC,
+        title: 'MRC Global Olympiad, Grecia',
+        text: 'Robotiștii de 8–10 ani se pregătesc pentru competiția din Grecia.',
+      },
+      {
+        when: '2027',
+        title: 'WeDo International Robotics Competition',
+        text: 'InventicaLab este partener internațional și reprezentantul oficial al României la competiția online WeDo 2027, pentru copii de 5–8 și 9–12 ani.',
+      },
+    ] satisfies { when: string; title: string; text: string; cta?: { label: string; to: string } }[],
   },
 }

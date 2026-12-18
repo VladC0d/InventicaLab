@@ -1,4 +1,5 @@
-import { CircleCheck, School, Sparkles, Sun, Trophy } from 'lucide-react'
+import { ArrowRight, CircleCheck, Gift, School, Sparkles, Sun, Trophy } from 'lucide-react'
+import { Link } from 'react-router'
 import Seo from '../components/ui/Seo'
 import PageHero from '../components/ui/PageHero'
 import Section from '../components/ui/Section'
@@ -8,9 +9,9 @@ import Button from '../components/ui/Button'
 import Pending from '../components/ui/Pending'
 import { accentClasses } from '../components/ui/accent'
 import FinalCta from '../components/sections/FinalCta'
-import { ageGroups, programsPage as p, type AgeGroup, type ProgramFormat } from '../content/programs'
+import { ageGroups, programsPage as p, schedule, type AgeGroup, type ProgramFormat } from '../content/programs'
 
-const formatIcons: Record<ProgramFormat['icon'], typeof School> = { school: School, sparkles: Sparkles, sun: Sun, trophy: Trophy }
+const formatIcons: Record<ProgramFormat['icon'], typeof School> = { school: School, sparkles: Sparkles, sun: Sun, trophy: Trophy, gift: Gift }
 
 const detailKeys = ['kits', 'duration', 'schedule', 'groupSize'] as const
 
@@ -74,14 +75,78 @@ export default function Programs() {
               <GroupCard group={g} />
             </Reveal>
           ))}
-          <p className="text-white/70">
-            <Pending value={p.groupsNote} />
-          </p>
+          <p className="text-white/70">{p.groupsNote}</p>
         </div>
       </section>
 
-      <Section id="formate" tone="alt" eyebrow={p.formats.eyebrow} title={p.formats.title}>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <Section id="orar" tone="alt" eyebrow={p.schedule.eyebrow} title={p.schedule.title} intro={p.schedule.intro}>
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <Reveal>
+            <div className="overflow-hidden rounded-3xl border border-white/10">
+              <table className="w-full text-left">
+                <caption className="sr-only">{p.schedule.title} {p.schedule.intro}</caption>
+                <thead className="bg-night-700 text-sm text-white/70">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold md:px-6">{p.schedule.labels.day}</th>
+                    <th scope="col" className="px-4 py-3 font-semibold md:px-6">{p.schedule.labels.time}</th>
+                    <th scope="col" className="px-4 py-3 font-semibold md:px-6">{p.schedule.labels.ages}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {schedule.map((slot) => (
+                    <tr key={slot.day + slot.time} className="border-t border-white/10">
+                      <th scope="row" className="px-4 py-3 font-display font-semibold md:px-6">{slot.day}</th>
+                      <td className="px-4 py-3 tabular-nums md:px-6">{slot.time}</td>
+                      <td className="px-4 py-3 md:px-6">
+                        {slot.ages}
+                        {slot.note && (
+                          <span className="ml-2 inline-flex rounded-full bg-aqua/15 px-2 py-0.5 text-xs font-semibold text-aqua">
+                            {slot.note}
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-white/70">{p.schedule.overlap}</p>
+          </Reveal>
+
+          <div className="grid content-start gap-5">
+            <Reveal>
+              <div className="rounded-3xl border border-sun/30 bg-gradient-to-br from-sun/10 to-night-700 p-6 md:p-8">
+                <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-sun">{p.pricing.eyebrow}</p>
+                <h3 className="mt-2 text-2xl">{p.pricing.title}</h3>
+                <p className="mt-3 font-display text-5xl font-bold text-sun">{p.pricing.price}</p>
+                <ul className="mt-4 grid gap-2">
+                  {p.pricing.details.map((d) => (
+                    <li key={d} className="flex items-start gap-2 text-white/85">
+                      <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-sun" aria-hidden />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+                <Button to="/contact#formular" variant="accent" className="mt-6">
+                  {p.pricing.cta}
+                </Button>
+              </div>
+            </Reveal>
+            <Reveal>
+              <figure className="rounded-3xl border border-white/10 bg-gradient-to-br from-brand/30 to-night-700 p-6 md:p-8">
+                <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-aqua">{p.example.eyebrow}</p>
+                <h3 className="mt-2 text-2xl">{p.example.title}</h3>
+                {p.example.paragraphs.map((t) => (
+                  <p key={t} className="mt-3 text-white/80">{t}</p>
+                ))}
+              </figure>
+            </Reveal>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="formate" eyebrow={p.formats.eyebrow} title={p.formats.title}>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {p.formats.list.map((f) => {
             const Icon = formatIcons[f.icon]
             return (
@@ -95,17 +160,21 @@ export default function Programs() {
                   {f.price && (
                     <p className="mt-4 w-fit rounded-full bg-sun/15 px-3 py-1 font-display font-semibold text-sun">{f.price}</p>
                   )}
+                  <Link
+                    to={`/contact?program=${f.program}#formular`}
+                    className="mt-5 inline-flex w-fit items-center gap-2 rounded font-display font-semibold text-lilac hover:text-white"
+                  >
+                    {f.cta}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
                 </Card>
               </Reveal>
             )
           })}
         </ul>
-        <p className="mt-8 text-white/70">
-          <Pending value={p.formats.pricesNote} />
-        </p>
       </Section>
 
-      <Section id="proba">
+      <Section id="proba" tone="alt">
         <Reveal>
           <div className="grid items-center gap-8 rounded-4xl border border-sun/30 bg-gradient-to-br from-sun/10 via-night-700 to-night-700 p-6 md:grid-cols-[1.3fr_1fr] md:p-10">
             <div>

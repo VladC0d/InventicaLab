@@ -17,9 +17,9 @@ export type PageMeta = {
 
 export const pages = {
   '/': {
-    title: 'Club de robotică pentru copii 4–12 ani · Iași',
+    title: 'Club de robotică pentru copii 6–12 ani · Iași',
     description:
-      'Club de robotică pentru copii de 4–12 ani din Iași: LEGO, Ozobot, roboți Panda, electronică și VR. Ateliere, opționale și competiții internaționale.',
+      'Ateliere de robotică pentru copii de 6–12 ani în CUG, Iași: LEGO, programare și competiții internaționale. Grupe de cel mult 8 copii, echipă FLL Explore.',
     sitemap: true,
   },
   '/despre': {
@@ -31,13 +31,13 @@ export const pages = {
   '/programe': {
     title: 'Programe',
     description:
-      'Grupe de robotică pentru copii de 4–7 și 8–13 ani, opționale în școli și grădinițe, ateliere deschise de 40 lei și cluburi de vacanță în Iași.',
+      'Grupe de robotică pentru copii de 6–8 și 9–12 ani în CUG, Iași: orar, abonament de 4 ateliere, echipa FIRST LEGO League Explore, vouchere și activități pentru școli.',
     sitemap: true,
   },
   '/competitii': {
     title: 'Competiții & Palmares',
     description:
-      'Palmaresul InventicaLab: 7 premii pe podium în 2025–2026 și proiectul „Romanian Traditions in Motion” la WRO Asia & Pacific 2026, India.',
+      'Palmaresul InventicaLab: 8 premii pe podium și proiectul „Romanian Traditions in Motion” la WRO Asia & Pacific 2026, India. Urmează FLL Galați 2027.',
     sitemap: true,
   },
   '/galerie': {
@@ -49,7 +49,7 @@ export const pages = {
   '/evenimente': {
     title: 'Evenimente',
     description:
-      'Vizite, ateliere deschise și cluburi de vacanță: robotică la Amazon Development Center, Muzeul MINA, Grădina Vert și în școlile din Iași.',
+      'Ateliere de Crăciun, porți deschise, vizite și cluburi de vacanță: robotică la sediul din CUG, la Amazon Development Center, Muzeul MINA și în școli.',
     sitemap: true,
   },
   '/parteneri': {
@@ -65,7 +65,7 @@ export const pages = {
   },
   '/contact': {
     title: 'Contact & Înscriere',
-    description: 'Înscrie-ți copilul la InventicaLab: completează formularul, sună la 0745 567 193 sau scrie-ne pe WhatsApp. Șos. Nicolina nr. 15, Iași.',
+    description: 'Înscrie-ți copilul la InventicaLab: completează formularul, sună la 0745 567 193 sau scrie-ne pe WhatsApp. Realis Residence, CUG, Iași.',
     sitemap: true,
   },
   '/confidentialitate': {

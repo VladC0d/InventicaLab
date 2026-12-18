@@ -6,9 +6,9 @@
 export const site = {
   name: 'InventicaLab',
   slogan: 'Viitorul începe aici: Cu pași mici și idei mari 🚀',
-  tagline: 'Club de robotică pentru copii 4–12 ani · Iași',
+  tagline: 'Club de robotică pentru copii 6–12 ani · Iași',
   description:
-    'Club de robotică pentru copii de 4–12 ani din Iași. Copiii învață prin joacă, construiesc și programează roboți și participă la competiții internaționale.',
+    'Club de robotică pentru copii de 6–12 ani din Iași (CUG). Copiii învață prin joacă, construiesc și programează roboți și participă la competiții internaționale.',
   /** Domeniul final al site-ului. [DE COMPLETAT] (de ex. https://inventicalab.ro) */
   url: 'https://inventicalab.vercel.app',
 } as const
@@ -17,18 +17,25 @@ export const contact = {
   phoneDisplay: '0745 567 193',
   phoneHref: 'tel:+40745567193',
   whatsappHref: 'https://wa.me/40745567193',
-  email: 'agladi@yahoo.com',
-  emailHref: 'mailto:agladi@yahoo.com',
+  /** Emailul de pe inventicalab.ro (decembrie 2026). */
+  email: 'roboticaiasi@gmail.com',
+  emailHref: 'mailto:roboticaiasi@gmail.com',
+  /** Sediul nou, de pe inventicalab.ro (decembrie 2026). Înainte: Șos. Nicolina nr. 15. */
   address: {
-    street: 'Șos. Nicolina nr. 15',
+    building: 'Realis Residence',
+    street: 'Str. Imașului nr. 83',
+    area: 'CUG–Valea Adâncă',
     city: 'Iași',
-    postalCode: '700788',
     country: 'România',
+    /** Adresa pe un rând, așa cum apare pe site */
+    line: 'Realis Residence, Str. Imașului nr. 83, CUG–Valea Adâncă, Iași',
   },
   facebook: 'https://www.facebook.com/p/InventicaLab-61576214098991/',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%C8%98os.+Nicolina+15%2C+Ia%C8%99i+700788',
+  instagram: 'https://www.instagram.com/inventica.lab/',
+  youtube: 'https://www.youtube.com/channel/UCB6gMGpNk7jR5q5J1RE1xTQ',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Strada+Ima%C8%99ului+83%2C+Valea+Ad%C3%A2nc%C4%83%2C+Ia%C8%99i%2C+Rom%C3%A2nia',
   /** Se încarcă doar după ce vizitatorul apasă „Afișează harta”. */
-  mapsEmbedUrl: 'https://www.google.com/maps?q=%C8%98os.+Nicolina+15%2C+Ia%C8%99i+700788&output=embed',
+  mapsEmbedUrl: 'https://www.google.com/maps?q=Strada+Ima%C8%99ului+83%2C+Valea+Ad%C3%A2nc%C4%83%2C+Ia%C8%99i%2C+Rom%C3%A2nia&output=embed',
 } as const
 
 /** Organizația care coordonează clubul (din continut-sursa.md). */

@@ -12,7 +12,6 @@ const t = contactPage.map
  */
 export default function ConsentMap() {
   const [loaded, setLoaded] = useState(false)
-  const { street, city, postalCode } = contact.address
 
   if (loaded) {
     return (
@@ -48,7 +47,7 @@ export default function ConsentMap() {
           <MapPin className="h-7 w-7" aria-hidden />
         </span>
         <p className="font-display text-xl">
-          {street}, {city} {postalCode}
+          {contact.address.line}
         </p>
         <p className="max-w-md text-sm text-white/70">{t.consentText}</p>
         <div className="flex flex-wrap justify-center gap-3">

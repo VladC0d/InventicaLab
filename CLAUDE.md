@@ -1,6 +1,6 @@
 # InventicaLab: site de prezentare
 
-Site pentru **InventicaLab**, un club de robotică pentru copii de 4–12 ani din Iași. Specificația completă este în [PROMPT-site-InventicaLab.md](PROMPT-site-InventicaLab.md) și are prioritate când apare o neclaritate. Pașii rămași sunt în [PROMPT-continuare-InventicaLab.md](PROMPT-continuare-InventicaLab.md), iar textele reale ale clubului în [continut-sursa.md](continut-sursa.md).
+Site pentru **InventicaLab**, un club de robotică pentru copii de 6–12 ani din Iași (CUG). E un „2.0” al site-ului oficial **inventicalab.ro**. Specificația completă este în [PROMPT-site-InventicaLab.md](PROMPT-site-InventicaLab.md) și are prioritate când apare o neclaritate. Pașii rămași sunt în [PROMPT-continuare-InventicaLab.md](PROMPT-continuare-InventicaLab.md), iar textele reale ale clubului în [continut-sursa.md](continut-sursa.md) (8 dec.) și [continut-inventicalab-ro.md](continut-inventicalab-ro.md) (18 dec., de pe site-ul oficial; **cele mai noi**, au prioritate).
 
 ## Reguli de bază
 - Tot textul vizibil pe site este în **limba română**, cu diacritice corecte (ă, â, î, ș, ț).
@@ -10,16 +10,19 @@ Site pentru **InventicaLab**, un club de robotică pentru copii de 4–12 ani di
 
 ## Date client
 - Slogan: „Viitorul începe aici: Cu pași mici și idei mari 🚀”
-- Adresă: Șos. Nicolina nr. 15, Iași 700788
+- Adresă: Realis Residence, Str. Imașului nr. 83, CUG–Valea Adâncă, Iași (înainte: Șos. Nicolina nr. 15)
 - Telefon / WhatsApp: 0745 567 193 · `tel:+40745567193` · `https://wa.me/40745567193`
-- Email: agladi@yahoo.com
+- Email: roboticaiasi@gmail.com (înainte: agladi@yahoo.com)
+- Instagram: https://www.instagram.com/inventica.lab/ · YouTube: https://www.youtube.com/channel/UCB6gMGpNk7jR5q5J1RE1xTQ · filmul călătoriei în India: https://youtu.be/JJLxF_8HU1s
 - Facebook: https://www.facebook.com/p/InventicaLab-61576214098991/
 - Coordonatoare: conf. univ. dr. Gladiola Petroiu, vicepreședinte al Asociației SISDE (Societatea Internațională pentru Sănătate Digitală și Educație), str. Prof. M. Costăchescu nr. 4A, Iași, CIF 49266561
-- Grupe: 4–7 ani și 8–13 ani. Echipamente: LEGO, Ozobot, roboți Panda, forme magnetice, electronică, VR. Atelier deschis: 40 lei.
+- Grupe: 6–8 ani și 9–12 ani, plus 8–10 ani (pregătire pentru competiții) și echipa FIRST LEGO League Explore (6–10 ani, regionala Galați, 30 ian. 2027). Ateliere de 90 de minute, cel mult 8 copii. Abonament de 4 ateliere: 450 lei. Ateliere tematice: 30 lei/copil, 50 lei/familie. Orarul din ianuarie 2027 e în `src/content/programs.ts`.
+- Echipamente: LEGO, Ozobot, roboți Panda, forme magnetice, electronică, VR. Mai sunt: vouchere cadou și activități pentru școli, grădinițe și after-school-uri.
 - Locuri de activitate: Școala Primară EuroEd, Kids Heaven Education Bucium, Prichindel Club, Muzeul MINA Iași, Broșteni, Grădina Vert
 - Parteneri: Asociația SISDE, Amazon Development Center Iași, WRO Romania, EU CODEZ
 - Sponsori WRO 2026: SCC Romania, Singularity9, Premium Solution, Farmaciile DONA, FACTORY 4.0, Fundația de Cercetare Clinică și Experimentală Cardiovasculară Iași, Grădina Vert Iași, Liria Events
-- Palmares (date verificate): Minoan Robotsports 2025 și 2026 (Grecia), RoboChallenge 2025, WRO Regională Piatra Neamț 2026, WRO Asia & Pacific 2026 Hyderabad cu proiectul „Romanian Traditions in Motion”. Următorul obiectiv: WRO 2028, Cape Town.
+- Palmares (date verificate): Minoan Robotsports 2025 și 2026 (Grecia), RoboChallenge 2025, WRO Regională Piatra Neamț 2026, WRO Asia & Pacific 2026 Hyderabad cu proiectul „Romanian Traditions in Motion” (5.679 km adoptați în campanie), locul I la MakeX (an de confirmat). Urmează: FLL Galați (30 ian. 2027), MRC Global Olympiad (Grecia), WRO 2028 Cape Town.
+- Site-ul oficial dă prenumele copiilor; pe site-ul nou **nu** le publicăm fără acordul clubului (repo-ul e public).
 - Nu există o echipă „Burnify”: a fost o deducție greșită. Numele apare doar în textul original al unei postări din feed.
 
 ## Stack
@@ -29,7 +32,7 @@ React 18 + Vite + TypeScript · Tailwind CSS · React Router · Framer Motion (c
 - Culori: fundal `#0E0B1A`, mov `#7C3AED`, mov deschis `#A78BFA`, alb `#FFFFFF`, accent galben `#FACC15` / turcoaz `#22D3EE`
 - Fonturi: **Baloo 2** pentru titluri (Fredoka nu are ă, ș, ț), Nunito pentru text. Titlurile sunt `font-bold`.
 - Motive grafice: linii de circuit cu noduri rotunde, colțuri rotunjite, mascota robot mov (clipește, iar antena se mișcă la hover)
-- Logo: `public/logo.svg` / `public/logo.png`, pe care îl furnizează clientul. Până atunci folosim un placeholder SVG.
+- Logo: cel real al clubului, de pe inventicalab.ro. `public/logo.png` e originalul (contur negru), iar `public/logo-light-96/192.webp` e varianta cu contur alb pentru fundalul închis, folosită în `Logo`. Din el sunt făcute și `favicon.png`, `apple-touch-icon.png` și `og.png`. Mascota `RobotMascot` rămâne ca ilustrație.
 
 ## Pagini
 `/` Acasă · `/despre` · `/programe` · `/competitii` · `/galerie` · `/evenimente` · `/parteneri` · `/intrebari` · `/contact` · politică de confidențialitate · 404 cu robotul „pierdut”

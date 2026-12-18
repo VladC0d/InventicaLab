@@ -56,7 +56,7 @@ export const aboutPage = {
   location: {
     eyebrow: 'Unde ne găsești',
     title: 'Vino să ne cunoști',
-    text: 'Sediul clubului e în cartierul Nicolina. Ținem ateliere și în școlile, grădinițele și locurile partenere din Iași.',
+    text: 'Atelierele au loc la sediul clubului din CUG. Venim cu robotica și în școli, grădinițe și after-school-uri din Iași.',
     mapsUrl: contact.mapsUrl,
     venuesCta: 'Vezi toate locurile',
   },

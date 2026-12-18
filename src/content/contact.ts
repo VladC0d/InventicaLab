@@ -8,17 +8,19 @@ export type ProgramOption = { value: string; label: string }
 
 /** Opțiunile din câmpul „Ce program vă interesează?”. `value` se poate preselecta din link: /contact?program=proba */
 export const programOptions: ProgramOption[] = [
-  { value: 'grupa-4-7', label: 'Grupa 4–7 ani' },
-  { value: 'grupa-8-13', label: 'Grupa 8–13 ani' },
+  { value: 'grupa-6-8', label: 'Grupa 6–8 ani' },
+  { value: 'grupa-9-12', label: 'Grupa 9–12 ani' },
+  { value: 'fll', label: 'Echipa FIRST LEGO League Explore (6–10 ani)' },
   { value: 'proba', label: 'Sesiune de probă' },
-  { value: 'atelier', label: 'Atelier deschis (40 lei)' },
+  { value: 'atelier', label: 'Atelier tematic de vacanță' },
   { value: 'vacanta', label: 'Club de vacanță' },
-  { value: 'competitie', label: 'Echipa de competiție' },
+  { value: 'voucher', label: 'Voucher cadou' },
+  { value: 'scoala', label: 'Activitate pentru școală / grădiniță / after-school' },
   { value: 'partener', label: 'Parteneriat sau sponsorizare' },
   { value: 'altceva', label: 'Altceva / nu știu încă' },
 ]
 
-/** Vârstele din listă: 4–13 ani, cât acoperă grupele clubului. */
+/** Vârstele din listă: 4–13 ani (grupele sunt pentru 6–12 ani, dar răspundem și altor vârste). */
 export const childAges = Array.from({ length: 10 }, (_, i) => `${i + 4} ani`)
 
 export const contactPage = {
@@ -86,10 +88,12 @@ export const contactPage = {
     whatsapp: { label: 'WhatsApp', value: 'Scrie-ne un mesaj' },
     email: { label: 'Email', value: contact.email },
     facebook: { label: 'Facebook', value: 'InventicaLab' },
+    instagram: { label: 'Instagram', value: '@inventica.lab' },
+    youtube: { label: 'YouTube', value: 'InventicaLab' },
   },
   address: {
     title: 'Sediul clubului',
-    note: 'Ținem ateliere și la școlile și locurile partenere din Iași.',
+    note: 'Venim cu robotica și în școli, grădinițe, cluburi și after-school-uri din Iași.',
   },
   organization: {
     title: organization.name,
@@ -102,6 +106,6 @@ export const contactPage = {
       'Harta se încarcă de la Google Maps. Când o afișezi, Google poate primi adresa ta IP și poate seta cookie-uri.',
     load: 'Afișează harta',
     open: 'Deschide în Google Maps',
-    iframeTitle: 'Harta: sediul InventicaLab, Șos. Nicolina nr. 15, Iași',
+    iframeTitle: `Harta: sediul InventicaLab, ${contact.address.line}`,
   },
 }

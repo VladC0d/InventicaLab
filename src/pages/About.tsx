@@ -14,7 +14,6 @@ import { aboutPage as p } from '../content/about'
 import { contact } from '../content/site'
 
 export default function About() {
-  const { street, city, postalCode } = contact.address
   return (
     <>
       <Seo path="/despre" />
@@ -105,7 +104,7 @@ export default function About() {
             <div>
               <p className="text-white/70">{p.location.text}</p>
               <address className="mt-1 font-display text-xl not-italic">
-                {street}, {city} {postalCode}
+                {contact.address.line}
               </address>
               <Link
                 to="/parteneri#locuri"

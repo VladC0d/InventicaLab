@@ -6,10 +6,10 @@ export const hero = {
   title: 'Viitorul începe aici:',
   titleAccent: 'Cu pași mici și idei mari',
   lead:
-    'La InventicaLab copiii de 4–12 ani învață prin joacă: construiesc roboți, îi programează și participă la competiții internaționale.',
+    'La InventicaLab copiii de 6–12 ani învață prin joacă: construiesc din LEGO, programează roboți și participă la competiții internaționale.',
   primaryCta: { label: 'Înscrie-ți copilul', to: '/contact' },
   secondaryCta: { label: 'Vezi programele', to: '/programe' },
-  chips: ['4–12 ani', 'Iași · Nicolina', 'Competiții internaționale'],
+  chips: ['6–12 ani', 'Iași · CUG', 'Cel mult 8 copii în grupă'],
 }
 
 export type Feature = {
@@ -55,9 +55,9 @@ export const wroTeaser = {
     'Capra, Ursul, Toboșarul și Gazda, reconstruiți din LEGO și programați să danseze. Trei copii de 11 ani au prezentat proiectul „Romanian Traditions in Motion” la World Robot Olympiad Asia & Pacific, în Hyderabad.',
   cta: 'Povestea proiectului',
   stats: [
-    { value: '6.000 km', label: 'până în India' },
+    { value: '5.679 km', label: 'adoptați până în India' },
     { value: '4', label: 'runde de jurizare' },
-    { value: '7', label: 'premii pe podium în 2025–2026' },
+    { value: '8', label: 'premii pe podium' },
   ],
 }
 

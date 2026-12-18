@@ -13,9 +13,10 @@ export const eventsPage = {
     eyebrow: 'Ce organizăm',
     title: 'Activități în afara cursurilor',
     list: [
+      { icon: 'sparkles', title: 'Ateliere pentru copii și părinți', text: 'De sărbători, copiii și părinții construiesc împreună din LEGO, adaugă un motor și puțină programare. 50 lei / familie.' },
       { icon: 'bus', title: 'Vizite', text: 'Ieșim din clasă ca să vedem cum arată tehnologia în lumea reală.' },
       { icon: 'sun', title: 'Cluburi de vacanță', text: 'Școala s-a terminat, robotica continuă: club de robotică de vară la Muzeul MINA Iași.' },
-      { icon: 'sparkles', title: 'Ateliere deschise', text: 'Robotică pentru 4–7 ani, robotică și VR pentru 8–13 ani. 40 lei / atelier.' },
+      { icon: 'sparkles', title: 'Porți deschise', text: 'Zile în care orice părinte poate trece pe la club să vadă cum lucrează copiii, gratuit.' },
       { icon: 'tent', title: 'Tabere', text: TODO },
     ] satisfies EventType[],
   },
@@ -23,6 +24,12 @@ export const eventsPage = {
     eyebrow: 'Evenimente recente',
     title: 'Ce am făcut în ultima vreme',
     list: [
+      {
+        date: '19–23 decembrie 2026',
+        title: 'De Crăciun, construim împreună!',
+        text: 'Porți deschise și ateliere de Crăciun: „De Crăciun, facem echipă!” pentru copii și părinți, „Fabrica de cadouri” (o bandă de transport LEGO care duce cadourile la sanie) și „Prima mea echipă”, o misiune de Crăciun rezolvată în echipă.',
+        partner: 'La sediul clubului din CUG',
+      },
       {
         date: TODO,
         title: 'Vizită la Amazon Development Center',

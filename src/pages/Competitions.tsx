@@ -1,4 +1,4 @@
-import { ArrowRight, Flag, Heart, MapPin, Medal, Rocket, Trophy, Users } from 'lucide-react'
+import { ArrowRight, Flag, Heart, MapPin, Medal, Play, Rocket, Trophy, Users } from 'lucide-react'
 import Seo from '../components/ui/Seo'
 import PageHero from '../components/ui/PageHero'
 import Section from '../components/ui/Section'
@@ -21,7 +21,7 @@ const fmt = (n: number) => n.toLocaleString('ro-RO')
 
 export default function Competitions() {
   const { wro, next } = p
-  const progress = Math.round((wro.campaign.raised / wro.campaign.goal) * 100)
+  const progress = Math.round((wro.campaign.adopted / wro.campaign.total) * 100)
 
   return (
     <>
@@ -48,7 +48,9 @@ export default function Competitions() {
               >
                 <span className="h-2 w-2 rounded-full bg-brand" />
               </span>
-              <p className="font-display text-sm font-semibold text-aqua">{item.year}</p>
+              <p className="font-display text-sm font-semibold text-aqua">
+                <Pending value={item.year} />
+              </p>
               <h3 className="mt-1 flex items-start gap-2 text-xl">
                 <Trophy className="mt-1 h-5 w-5 shrink-0 text-sun" aria-hidden />
                 {item.title}
@@ -123,15 +125,17 @@ export default function Competitions() {
                 <p className="mt-3 text-white/75">{wro.campaign.text}</p>
                 <p className="mt-6 font-display text-lg">
                   <span className="text-3xl font-semibold text-sun">
-                    {fmt(wro.campaign.raised)} {wro.campaign.currency}
+                    {fmt(wro.campaign.adopted)} {wro.campaign.unit}
                   </span>{' '}
                   <span className="text-white/70">
-                    strânși din {fmt(wro.campaign.goal)} {wro.campaign.currency}
+                    {wro.campaign.adopted >= wro.campaign.total
+                      ? wro.campaign.completeLabel
+                      : `din ${fmt(wro.campaign.total)} ${wro.campaign.unit}`}
                   </span>
                 </p>
                 <div
                   role="progressbar"
-                  aria-label="Fonduri strânse în campanie"
+                  aria-label={wro.campaign.progressLabel}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={progress}
@@ -140,9 +144,15 @@ export default function Competitions() {
                 >
                   <div className="h-full rounded-full bg-sun" style={{ width: `${progress}%` }} />
                 </div>
-                <Button to="/parteneri#sponsori" variant="outline" className="mt-6">
-                  {wro.campaign.sponsorsCta}
-                </Button>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button href={wro.campaign.filmUrl} variant="accent">
+                    <Play className="h-5 w-5" aria-hidden />
+                    {wro.campaign.filmCta}
+                  </Button>
+                  <Button to="/parteneri#sponsori" variant="outline">
+                    {wro.campaign.sponsorsCta}
+                  </Button>
+                </div>
               </div>
             </Reveal>
           </div>
@@ -169,17 +179,27 @@ export default function Competitions() {
       </Section>
 
       <Section id="urmeaza" tone="alt" eyebrow={next.eyebrow} title={next.title} intro={next.text}>
-        <Reveal>
-          <Card className="flex items-start gap-4">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-aqua/15 text-aqua">
-              <Rocket className="h-6 w-6" aria-hidden />
-            </span>
-            <div>
-              <h3 className="text-xl">{next.wedo.title}</h3>
-              <p className="mt-2 text-white/75">{next.wedo.text}</p>
-            </div>
-          </Card>
-        </Reveal>
+        <ul className="grid gap-5 md:grid-cols-3">
+          {next.items.map((it) => (
+            <Reveal as="li" key={it.title} className="h-full">
+              <Card className="flex flex-col">
+                <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-aqua/15 text-aqua">
+                  <Rocket className="h-6 w-6" aria-hidden />
+                </span>
+                <p className="font-display text-sm font-semibold text-aqua">
+                  <Pending value={it.when} />
+                </p>
+                <h3 className="mt-1 text-xl">{it.title}</h3>
+                <p className="mt-2 flex-1 text-white/75">{it.text}</p>
+                {it.cta && (
+                  <Button to={it.cta.to} variant="outline" className="mt-5 self-start">
+                    {it.cta.label}
+                  </Button>
+                )}
+              </Card>
+            </Reveal>
+          ))}
+        </ul>
       </Section>
 
       <FinalCta />

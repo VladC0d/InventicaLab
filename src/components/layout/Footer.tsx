@@ -1,12 +1,11 @@
 import { Link } from 'react-router'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import Logo from '../ui/Logo'
-import { FacebookIcon, WhatsAppIcon } from '../ui/BrandIcons'
+import { FacebookIcon, InstagramIcon, WhatsAppIcon, YouTubeIcon } from '../ui/BrandIcons'
 import { contact, legalNav, mainNav, site } from '../../content/site'
 
 export default function Footer() {
   const year = new Date().getFullYear()
-  const { street, city, postalCode } = contact.address
 
   return (
     <footer className="border-t border-white/10 bg-night-800">
@@ -15,15 +14,26 @@ export default function Footer() {
           <Logo />
           <p className="mt-4 max-w-sm text-white/75">{site.slogan}</p>
           <p className="mt-2 text-sm text-white/60">{site.tagline}</p>
-          <a
-            href={contact.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl px-1 py-1 text-white/75 hover:text-white"
-          >
-            <FacebookIcon className="h-5 w-5" />
-            Urmărește-ne pe Facebook
-          </a>
+          <p className="mt-6 text-sm text-white/60">Urmărește-ne</p>
+          <ul className="mt-2 flex gap-2">
+            {[
+              { href: contact.facebook, label: 'Facebook', Icon: FacebookIcon },
+              { href: contact.instagram, label: 'Instagram', Icon: InstagramIcon },
+              { href: contact.youtube, label: 'YouTube', Icon: YouTubeIcon },
+            ].map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`InventicaLab pe ${label}`}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-white/80 transition-[transform,background-color,color] duration-150 ease-out hover:bg-white/10 hover:text-white active:scale-95"
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <nav aria-label="Linkuri subsol">
@@ -62,7 +72,7 @@ export default function Footer() {
             <p className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-lilac" aria-hidden />
               <span>
-                {street}, {city} {postalCode}
+                {contact.address.line}
               </span>
             </p>
           </address>

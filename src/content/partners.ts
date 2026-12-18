@@ -9,6 +9,10 @@ export type Partner = { name: string; description: string; url?: string }
 /** Locurile în care clubul ține ateliere și opționale. */
 export const venues: Partner[] = [
   {
+    name: 'Sediul InventicaLab',
+    description: 'Realis Residence, Str. Imașului nr. 83, CUG–Valea Adâncă, Iași. Aici au loc grupele săptămânale și atelierele de vacanță.',
+  },
+  {
     name: 'Școala Primară EuroEd',
     description: 'Opționalul de robotică și echipa de competiție. Aici s-a format echipa care a mers la WRO India 2026.',
   },

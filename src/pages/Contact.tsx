@@ -5,7 +5,7 @@ import PageHero from '../components/ui/PageHero'
 import Section from '../components/ui/Section'
 import ContactForm from '../components/sections/ContactForm'
 import ConsentMap from '../components/sections/ConsentMap'
-import { FacebookIcon, WhatsAppIcon } from '../components/ui/BrandIcons'
+import { FacebookIcon, InstagramIcon, WhatsAppIcon, YouTubeIcon } from '../components/ui/BrandIcons'
 import { contactPage as p } from '../content/contact'
 import { contact } from '../content/site'
 
@@ -26,7 +26,6 @@ function QuickLink({ href, icon, label, value, external }: { href: string; icon:
 }
 
 export default function Contact() {
-  const { street, city, postalCode } = contact.address
   return (
     <>
       <Seo path="/contact" />
@@ -54,6 +53,8 @@ export default function Contact() {
                 <QuickLink href={contact.whatsappHref} external icon={<WhatsAppIcon className="h-6 w-6" />} label={p.quick.whatsapp.label} value={p.quick.whatsapp.value} />
                 <QuickLink href={contact.emailHref} icon={<Mail className="h-6 w-6" aria-hidden />} label={p.quick.email.label} value={p.quick.email.value} />
                 <QuickLink href={contact.facebook} external icon={<FacebookIcon className="h-6 w-6" />} label={p.quick.facebook.label} value={p.quick.facebook.value} />
+                <QuickLink href={contact.instagram} external icon={<InstagramIcon className="h-6 w-6" />} label={p.quick.instagram.label} value={p.quick.instagram.value} />
+                <QuickLink href={contact.youtube} external icon={<YouTubeIcon className="h-6 w-6" />} label={p.quick.youtube.label} value={p.quick.youtube.value} />
               </div>
             </div>
 
@@ -63,7 +64,7 @@ export default function Contact() {
                 {p.address.title}
               </h3>
               <address className="mt-2 font-display text-lg not-italic">
-                {street}, {city} {postalCode}
+                {contact.address.line}
               </address>
               <p className="mt-2 text-sm text-white/70">{p.address.note}</p>
             </div>

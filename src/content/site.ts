@@ -28,6 +28,19 @@ export const contact = {
   facebook: 'https://www.facebook.com/p/InventicaLab-61576214098991/',
 } as const
 
+/** Organizația care coordonează clubul (din continut-sursa.md). */
+export const organization = {
+  name: 'Asociația SISDE',
+  fullName: 'Societatea Internațională pentru Sănătate Digitală și Educație',
+  address: 'Str. Prof. M. Costăchescu nr. 4A, Iași',
+  cif: '49266561',
+  coordinator: {
+    name: 'Gladiola Petroiu',
+    title: 'conf. univ. dr.',
+    role: 'Coordonatoarea clubului și vicepreședinte SISDE',
+  },
+} as const
+
 export type NavLink = { to: string; label: string }
 
 export const mainNav: NavLink[] = [
@@ -37,6 +50,7 @@ export const mainNav: NavLink[] = [
   { to: '/competitii', label: 'Competiții' },
   { to: '/galerie', label: 'Galerie' },
   { to: '/evenimente', label: 'Evenimente' },
+  { to: '/parteneri', label: 'Parteneri' },
   { to: '/intrebari', label: 'Întrebări' },
 ]
 

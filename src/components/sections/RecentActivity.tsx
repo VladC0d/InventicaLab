@@ -1,4 +1,4 @@
-import { Building2, School, Trophy } from 'lucide-react'
+import { Blocks, Building2, School } from 'lucide-react'
 import Section from '../ui/Section'
 import Card from '../ui/Card'
 import Reveal from '../ui/Reveal'
@@ -6,10 +6,10 @@ import { FacebookIcon } from '../ui/BrandIcons'
 import { recent, type Activity } from '../../content/home'
 import { contact } from '../../content/site'
 
-const icons: Record<Activity['icon'], typeof Trophy> = {
+const icons: Record<Activity['icon'], typeof Blocks> = {
   building: Building2,
   school: School,
-  trophy: Trophy,
+  blocks: Blocks,
 }
 
 /** Până primim poze de la club, fiecare card are o ilustrație de circuit cu iconiță. */

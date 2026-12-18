@@ -75,10 +75,10 @@ export const feedPosts: FeedPost[] = [
     category: 'Competiții',
     text: 'Burn bright. Fly high, Burnify!',
     media: [
-      img('post3-1', 738, 555, 'Bannerul echipei Burnify în sala de pregătire'),
-      img('post3-2', 554, 739, 'Imagini cu obiecte de ceramică, expuse în rame, la standul Burnify'),
-      img('post3-3', 554, 739, 'Obiecte din lemn gravate de echipa Burnify'),
-      img('post3-4', 554, 739, 'Spațiul de lucru al echipei Burnify, cu bannerul echipei'),
+      img('post3-1', 738, 555, 'Banner cu textul „Burnify – Draw it. Engrave it. Keep it.”, lângă un panou cu planul proiectului'),
+      img('post3-2', 554, 739, 'Imagini cu obiecte de ceramică, înrămate, așezate pe o masă de lucru'),
+      img('post3-3', 554, 739, 'Felii de lemn, un vas pictat și materiale de proiect pe o masă de lucru'),
+      img('post3-4', 554, 739, 'Atelier cu mese de lucru și bannerul proiectului Burnify în fundal'),
     ],
   },
   {

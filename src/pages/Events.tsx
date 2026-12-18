@@ -8,7 +8,6 @@ import Button from '../components/ui/Button'
 import Pending from '../components/ui/Pending'
 import { FacebookIcon } from '../components/ui/BrandIcons'
 import { eventsPage as p, type EventType } from '../content/events'
-import { partners } from '../content/partners'
 import { contact } from '../content/site'
 
 const typeIcons: Record<EventType['icon'], typeof Bus> = { bus: Bus, tent: Tent, sun: Sun, sparkles: Sparkles }
@@ -16,8 +15,8 @@ const typeIcons: Record<EventType['icon'], typeof Bus> = { bus: Bus, tent: Tent,
 export default function Events() {
   return (
     <>
-      <Seo title="Evenimente & Parteneri" path="/evenimente" description={p.intro} />
-      <PageHero eyebrow="Evenimente & Parteneri" title="Evenimente și parteneri" intro={p.intro} />
+      <Seo title="Evenimente" path="/evenimente" description={p.intro} />
+      <PageHero eyebrow="Evenimente" title="Ateliere, vizite și cluburi de vacanță" intro={p.intro} />
 
       <Section id="activitati" eyebrow={p.types.eyebrow} title={p.types.title}>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -73,30 +72,21 @@ export default function Events() {
         </Card>
       </Section>
 
-      <Section id="parteneri" tone="alt" eyebrow={p.partners.eyebrow} title={p.partners.title}>
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {partners.map((partner) => (
-            <Reveal as="li" key={partner.name} className="h-full">
-              <Card>
-                {/* [DE COMPLETAT] logo partener, cu acordul lui */}
-                <span aria-hidden className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-dashed border-lilac/50">
-                  <span className="h-3 w-3 rounded-full bg-lilac" />
-                </span>
-                <h3 className="text-xl">{partner.name}</h3>
-                <p className="mt-2 text-white/70">{partner.description}</p>
-              </Card>
-            </Reveal>
-          ))}
-          <Reveal as="li" className="h-full">
-            <div className="flex h-full flex-col rounded-3xl border-2 border-dashed border-sun/40 p-6 md:p-7">
-              <h3 className="text-xl">{p.partners.becomePartner.title}</h3>
-              <p className="mt-2 flex-1 text-white/70">{p.partners.becomePartner.text}</p>
-              <Button to="/contact" variant="accent" className="mt-6 self-start">
-                {p.partners.becomePartner.cta}
-              </Button>
+      <Section id="parteneri" tone="alt">
+        <Card className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/20 text-lilac">
+              <Handshake className="h-6 w-6" aria-hidden />
+            </span>
+            <div>
+              <h2 className="text-2xl">{p.partnersCta.title}</h2>
+              <p className="mt-1 text-white/75">{p.partnersCta.text}</p>
             </div>
-          </Reveal>
-        </ul>
+          </div>
+          <Button to="/parteneri" variant="outline">
+            {p.partnersCta.cta}
+          </Button>
+        </Card>
       </Section>
     </>
   )

@@ -7,6 +7,7 @@ import Programs from './pages/Programs'
 import Competitions from './pages/Competitions'
 import Gallery from './pages/Gallery'
 import Events from './pages/Events'
+import Partners from './pages/Partners'
 import Faq from './pages/Faq'
 import Contact from './pages/Contact'
 import Privacy from './pages/Privacy'
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="competitii" element={<Competitions />} />
           <Route path="galerie" element={<Gallery />} />
           <Route path="evenimente" element={<Events />} />
+          <Route path="parteneri" element={<Partners />} />
           <Route path="intrebari" element={<Faq />} />
           <Route path="contact" element={<Contact />} />
           <Route path="confidentialitate" element={<Privacy />} />

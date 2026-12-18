@@ -1,6 +1,6 @@
 # InventicaLab: site de prezentare
 
-Site pentru **InventicaLab**, un club de robotică pentru copii de 4–12 ani din Iași. Specificația completă este în [PROMPT-site-InventicaLab.md](PROMPT-site-InventicaLab.md) și are prioritate când apare o neclaritate.
+Site pentru **InventicaLab**, un club de robotică pentru copii de 4–12 ani din Iași. Specificația completă este în [PROMPT-site-InventicaLab.md](PROMPT-site-InventicaLab.md) și are prioritate când apare o neclaritate. Pașii rămași sunt în [PROMPT-continuare-InventicaLab.md](PROMPT-continuare-InventicaLab.md), iar textele reale ale clubului în [continut-sursa.md](continut-sursa.md).
 
 ## Reguli de bază
 - Tot textul vizibil pe site este în **limba română**, cu diacritice corecte (ă, â, î, ș, ț).
@@ -14,7 +14,13 @@ Site pentru **InventicaLab**, un club de robotică pentru copii de 4–12 ani di
 - Telefon / WhatsApp: 0745 567 193 · `tel:+40745567193` · `https://wa.me/40745567193`
 - Email: agladi@yahoo.com
 - Facebook: https://www.facebook.com/p/InventicaLab-61576214098991/
-- Parteneri: Amazon Development Center Iași, Școala Primară EuroEd, EU CODEZ. Echipa de competiție: „Burnify”.
+- Coordonatoare: conf. univ. dr. Gladiola Petroiu, vicepreședinte al Asociației SISDE (Societatea Internațională pentru Sănătate Digitală și Educație), str. Prof. M. Costăchescu nr. 4A, Iași, CIF 49266561
+- Grupe: 4–7 ani și 8–13 ani. Echipamente: LEGO, Ozobot, roboți Panda, forme magnetice, electronică, VR. Atelier deschis: 40 lei.
+- Locuri de activitate: Școala Primară EuroEd, Kids Heaven Education Bucium, Prichindel Club, Muzeul MINA Iași, Broșteni, Grădina Vert
+- Parteneri: Asociația SISDE, Amazon Development Center Iași, WRO Romania, EU CODEZ
+- Sponsori WRO 2026: SCC Romania, Singularity9, Premium Solution, Farmaciile DONA, FACTORY 4.0, Fundația de Cercetare Clinică și Experimentală Cardiovasculară Iași, Grădina Vert Iași, Liria Events
+- Palmares (date verificate): Minoan Robotsports 2025 și 2026 (Grecia), RoboChallenge 2025, WRO Regională Piatra Neamț 2026, WRO Asia & Pacific 2026 Hyderabad cu proiectul „Romanian Traditions in Motion”. Următorul obiectiv: WRO 2028, Cape Town.
+- Nu există o echipă „Burnify”: a fost o deducție greșită. Numele apare doar în textul original al unei postări din feed.
 
 ## Stack
 React 18 + Vite + TypeScript · Tailwind CSS · React Router · Framer Motion (cu respectarea `prefers-reduced-motion`) · lucide-react · react-helmet-async · Formspree/Web3Forms · deploy pe Vercel (`vercel.json` cu rewrite SPA către `index.html`) · GitHub: **r3dcr0ks**
@@ -26,7 +32,7 @@ React 18 + Vite + TypeScript · Tailwind CSS · React Router · Framer Motion (c
 - Logo: `public/logo.svg` / `public/logo.png`, pe care îl furnizează clientul. Până atunci folosim un placeholder SVG.
 
 ## Pagini
-`/` Acasă · `/despre` · `/programe` · `/competitii` · `/galerie` · `/evenimente` · `/intrebari` · `/contact` · politică de confidențialitate · 404 cu robotul „pierdut”
+`/` Acasă · `/despre` · `/programe` · `/competitii` · `/galerie` · `/evenimente` · `/parteneri` · `/intrebari` · `/contact` · politică de confidențialitate · 404 cu robotul „pierdut”
 Elemente globale: header sticky cu meniu hamburger, footer și buton plutitor WhatsApp pe mobil.
 
 ## Structură
@@ -58,7 +64,14 @@ La final: lista cu tot ce e `[DE COMPLETAT]`, pentru club.
 - [x] Etapa 2: Pagina Acasă (hero, De ce noi, grupe, Ne-am văzut recent, parteneri, CTA final). Meniul e hamburger în stânga sus pe toate ecranele, la cererea utilizatorului.
 - [x] Etapa 3: Despre, Programe, Competiții, Galerie, Evenimente, Întrebări
   - Galeria e un **feed** cu ultimele 20 de postări de pe Facebook (`src/content/feed.ts`, poze în `public/galerie/feed/`), la cererea utilizatorului. Restul de ~124 de postări: din exportul oficial al paginii („Descarcă informațiile tale”), făcut de un admin al clubului.
-- [ ] Etapa 4: Contact (formular, hartă, WhatsApp, GDPR)
+- [ ] Etapa 4: Contact (formular, hartă, WhatsApp, GDPR). Pagina `/contact` are deocamdată doar antetul.
+
+### Continuare (PROMPT-continuare-InventicaLab.md)
+- [x] Pasul 1: conținutul real din `continut-sursa.md` în `src/content/*.ts`: povestea, misiunea, coordonatoarea, SISDE, grupele 4–7 / 8–13, formele de activitate (opționale, ateliere 40 lei, cluburi de vacanță, echipa de competiție), palmaresul ca cronologie, secțiunea „Romanian Traditions in Motion” cu campania, obiectivul WRO 2028 și WeDo 2027, pagina nouă `/parteneri` (locuri, parteneri, cei 8 sponsori), anunțul WRO pe Acasă. „Burnify” a fost scos.
+- [ ] Pasul 2: postările de Facebook pe site (Page Plugin sau Graph API)
+- [ ] Pasul 3: finisare (360 / 768 / 1280, Lighthouse, accesibilitate)
+- [ ] Pasul 4: deploy (GitHub r3dcr0ks, Vercel, `VITE_FORM_ENDPOINT`)
+- [ ] Pasul 5: lista cu tot ce e `[DE COMPLETAT]` / `[DE CONFIRMAT]`
 
 ## Note de lucru
 - Placeholder-ele `TODO` / `TBC` din `src/content/todo.ts` sunt afișate pe site, evidențiate galben, prin componenta `Pending`.

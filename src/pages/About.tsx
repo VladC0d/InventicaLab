@@ -1,4 +1,5 @@
-import { ExternalLink, MapPin, Quote } from 'lucide-react'
+import { ArrowRight, ExternalLink, Landmark, MapPin, Quote } from 'lucide-react'
+import { Link } from 'react-router'
 import Seo from '../components/ui/Seo'
 import PageHero from '../components/ui/PageHero'
 import Section from '../components/ui/Section'
@@ -40,7 +41,7 @@ export default function About() {
         </div>
       </Section>
 
-      <Section id="valori" tone="alt" eyebrow="Valorile noastre" title="În ce credem">
+      <Section id="valori" tone="alt" eyebrow="Valorile noastre" title="În ce credem" intro={<Pending value={p.valuesNote} />}>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {p.values.map((v) => (
             <Reveal as="li" key={v.title} className="h-full">
@@ -55,7 +56,7 @@ export default function About() {
       </Section>
 
       <Section id="echipa" eyebrow={p.team.eyebrow} title={p.team.title} intro={p.team.intro}>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid max-w-4xl gap-5 sm:grid-cols-2">
           {p.team.members.map((m, i) => (
             <Reveal as="li" key={i} className="h-full">
               <Card className="text-center">
@@ -76,7 +77,26 @@ export default function About() {
         </ul>
       </Section>
 
-      <Section id="locatie" tone="alt" eyebrow={p.location.eyebrow} title={p.location.title}>
+      <Section id="organizatie" tone="alt" eyebrow={p.organization.eyebrow} title={p.organization.title}>
+        <Card className="flex flex-col gap-6 md:flex-row md:items-start">
+          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/20 text-lilac">
+            <Landmark className="h-6 w-6" aria-hidden />
+          </span>
+          <div>
+            <p className="max-w-2xl text-lg text-white/80">{p.organization.text}</p>
+            <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+              {p.organization.details.map((d) => (
+                <div key={d.label}>
+                  <dt className="text-sm text-white/60">{d.label}</dt>
+                  <dd className="mt-1 font-display text-lg">{d.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Card>
+      </Section>
+
+      <Section id="locatie" eyebrow={p.location.eyebrow} title={p.location.title}>
         <Card className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-4">
             <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/20 text-lilac">
@@ -87,6 +107,13 @@ export default function About() {
               <address className="mt-1 font-display text-xl not-italic">
                 {street}, {city} {postalCode}
               </address>
+              <Link
+                to="/parteneri#locuri"
+                className="mt-3 inline-flex items-center gap-2 rounded font-display font-semibold text-lilac hover:text-white"
+              >
+                {p.location.venuesCta}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
             </div>
           </div>
           <div className="flex flex-wrap gap-3">

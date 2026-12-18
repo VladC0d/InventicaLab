@@ -16,7 +16,7 @@ export default function AgeGroupsPreview() {
       title={ageGroupsSection.title}
       intro={ageGroupsSection.intro}
     >
-      <ul className="grid gap-5 md:grid-cols-3">
+      <ul className="grid gap-5 md:grid-cols-2">
         {ageGroups.map((g) => (
           <Reveal as="li" key={g.id} className="h-full">
               <Card className="relative flex flex-col overflow-hidden">

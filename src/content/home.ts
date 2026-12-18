@@ -13,37 +13,52 @@ export const hero = {
 }
 
 export type Feature = {
-  icon: 'puzzle' | 'wrench' | 'code' | 'trophy'
+  icon: 'blocks' | 'code' | 'zap' | 'glasses'
   title: string
   text: string
 }
 
+/** Cardurile „Ce facem” (din atelierele din postările clubului). */
 export const whyUs = {
-  eyebrow: 'De ce InventicaLab',
+  eyebrow: 'Ce facem',
   title: 'Robotică pe înțelesul copiilor',
-  intro: 'Curiozitatea devine proiect, iar proiectul devine robot.',
+  intro: 'Gândire spațială, creativitate, logică și răbdare: toate se dezvoltă prin joacă.',
   features: [
     {
-      icon: 'puzzle',
-      title: 'Învățare prin joacă',
-      text: 'Copiii descoperă știința și tehnologia jucându-se, în ritmul lor și fără presiune.',
-    },
-    {
-      icon: 'wrench',
-      title: 'Construim roboți reali',
-      text: 'Fiecare curs se termină cu ceva ce copilul a construit cu mâinile lui.',
+      icon: 'blocks',
+      title: 'LEGO și robotică',
+      text: 'De la forme magnetice și piese LEGO la roboți cu motoare și senzori, construiți de mâna lor.',
     },
     {
       icon: 'code',
       title: 'Programare',
-      text: 'De la blocuri vizuale la logica din spatele roboților: gândire algoritmică pas cu pas.',
+      text: 'Roboțeii Ozobot și roboții Panda îi învață pe copii să gândească pas cu pas.',
     },
     {
-      icon: 'trophy',
-      title: 'Competiții internaționale',
-      text: 'Echipele noastre se pregătesc și participă la competiții de robotică.',
+      icon: 'zap',
+      title: 'Electronică',
+      text: 'Fire, circuite și primele experimente: descoperim cum funcționează lucrurile.',
+    },
+    {
+      icon: 'glasses',
+      title: 'Realitate virtuală',
+      text: 'Sesiuni VR în care copiii explorează lumi noi.',
     },
   ] satisfies Feature[],
+}
+
+/** Anunțul despre WRO India 2026, cu link spre /competitii#wro-india. */
+export const wroTeaser = {
+  eyebrow: 'De la Iași până în India',
+  title: 'Am dus tradițiile românești la WRO India 2026',
+  text:
+    'Capra, Ursul, Toboșarul și Gazda, reconstruiți din LEGO și programați să danseze. Trei copii de 11 ani au prezentat proiectul „Romanian Traditions in Motion” la World Robot Olympiad Asia & Pacific, în Hyderabad.',
+  cta: 'Povestea proiectului',
+  stats: [
+    { value: '6.000 km', label: 'până în India' },
+    { value: '4', label: 'runde de jurizare' },
+    { value: '7', label: 'premii pe podium în 2025–2026' },
+  ],
 }
 
 export const ageGroupsSection = {
@@ -56,7 +71,7 @@ export type Activity = {
   tag: string
   title: string
   text: string
-  icon: 'building' | 'school' | 'trophy'
+  icon: 'building' | 'school' | 'blocks'
 }
 
 /** Activități recente, din postările de pe Facebook. [DE COMPLETAT] poze + date exacte. */
@@ -67,20 +82,20 @@ export const recent = {
     {
       tag: 'Vizită',
       title: 'La Amazon Development Center',
-      text: 'Am vizitat împreună cu elevii centrul Amazon din Iași, alături de Școala Primară EuroEd.',
+      text: 'O experiență de neuitat la Amazon, cu roboticienii de la Școala Primară EuroEd. Gazde minunate, copii încântați.',
       icon: 'building',
     },
     {
-      tag: 'Competiție',
-      title: 'Echipa Burnify se pregătește',
-      text: 'Antrenamente, teste și multă muncă în echipă înaintea competiției.',
-      icon: 'trophy',
+      tag: 'Opțional',
+      title: 'Tehnologia prinde viață la EuroEd',
+      text: 'Roboții Panda și circuitele electrice au treabă la Școala Primară EuroEd.',
+      icon: 'school',
     },
     {
-      tag: 'Colaborare',
-      title: 'Împreună cu EU CODEZ',
-      text: 'Ne-am unit forțele ca să aducem programarea mai aproape de copii.',
-      icon: 'school',
+      tag: 'Atelier',
+      title: 'Ozobot și forme magnetice',
+      text: 'La Kids Heaven Education Bucium, cei mici construiesc și programează prin joacă.',
+      icon: 'blocks',
     },
   ] satisfies Activity[],
 }

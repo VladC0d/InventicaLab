@@ -1,13 +1,16 @@
-import { CircleCheck, Sparkles } from 'lucide-react'
+import { CircleCheck, School, Sparkles, Sun, Trophy } from 'lucide-react'
 import Seo from '../components/ui/Seo'
 import PageHero from '../components/ui/PageHero'
 import Section from '../components/ui/Section'
 import Reveal from '../components/ui/Reveal'
+import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import Pending from '../components/ui/Pending'
 import { accentClasses } from '../components/ui/accent'
 import FinalCta from '../components/sections/FinalCta'
-import { ageGroups, programsPage as p, type AgeGroup } from '../content/programs'
+import { ageGroups, programsPage as p, type AgeGroup, type ProgramFormat } from '../content/programs'
+
+const formatIcons: Record<ProgramFormat['icon'], typeof School> = { school: School, sparkles: Sparkles, sun: Sun, trophy: Trophy }
 
 const detailKeys = ['kits', 'duration', 'schedule', 'groupSize'] as const
 
@@ -71,10 +74,38 @@ export default function Programs() {
               <GroupCard group={g} />
             </Reveal>
           ))}
+          <p className="text-white/70">
+            <Pending value={p.groupsNote} />
+          </p>
         </div>
       </section>
 
-      <Section id="proba" tone="alt">
+      <Section id="formate" tone="alt" eyebrow={p.formats.eyebrow} title={p.formats.title}>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {p.formats.list.map((f) => {
+            const Icon = formatIcons[f.icon]
+            return (
+              <Reveal as="li" key={f.title} className="h-full">
+                <Card className="flex flex-col">
+                  <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/20 text-lilac">
+                    <Icon className="h-6 w-6" aria-hidden />
+                  </span>
+                  <h3 className="text-xl">{f.title}</h3>
+                  <p className="mt-2 flex-1 text-white/70">{f.text}</p>
+                  {f.price && (
+                    <p className="mt-4 w-fit rounded-full bg-sun/15 px-3 py-1 font-display font-semibold text-sun">{f.price}</p>
+                  )}
+                </Card>
+              </Reveal>
+            )
+          })}
+        </ul>
+        <p className="mt-8 text-white/70">
+          <Pending value={p.formats.pricesNote} />
+        </p>
+      </Section>
+
+      <Section id="proba">
         <Reveal>
           <div className="grid items-center gap-8 rounded-4xl border border-sun/30 bg-gradient-to-br from-sun/10 via-night-700 to-night-700 p-6 md:grid-cols-[1.3fr_1fr] md:p-10">
             <div>

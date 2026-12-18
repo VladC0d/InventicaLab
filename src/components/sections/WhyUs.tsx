@@ -1,14 +1,14 @@
-import { Code, Puzzle, Trophy, Wrench } from 'lucide-react'
+import { Blocks, Code, Glasses, Zap } from 'lucide-react'
 import Section from '../ui/Section'
 import Card from '../ui/Card'
 import Reveal from '../ui/Reveal'
 import { whyUs, type Feature } from '../../content/home'
 
-const icons: Record<Feature['icon'], typeof Puzzle> = {
-  puzzle: Puzzle,
-  wrench: Wrench,
+const icons: Record<Feature['icon'], typeof Blocks> = {
+  blocks: Blocks,
   code: Code,
-  trophy: Trophy,
+  zap: Zap,
+  glasses: Glasses,
 }
 
 export default function WhyUs() {

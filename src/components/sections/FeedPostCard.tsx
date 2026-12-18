@@ -70,7 +70,7 @@ function ImageGrid({
             height={m.height}
             {...loadingProps(priority && i === 0)}
             decoding="async"
-            className={`w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+            className={`w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 ${
               images.length === 1 ? 'h-auto max-h-[640px]' : 'h-full'
             }`}
           />
@@ -104,7 +104,7 @@ function VideoTile({ media, href, priority }: { media: FeedMedia; href: string; 
         className="h-[min(70vh,560px)] w-auto object-cover"
       />
       <span aria-hidden className="absolute inset-0 flex items-center justify-center">
-        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-night/70 ring-2 ring-white/70 transition-transform group-hover:scale-110">
+        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-night/70 ring-2 ring-white/70 transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95">
           <Play className="ml-1 h-7 w-7 fill-white text-white" />
         </span>
       </span>

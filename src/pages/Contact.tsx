@@ -14,7 +14,7 @@ function QuickLink({ href, icon, label, value, external }: { href: string; icon:
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="flex items-center gap-4 rounded-2xl border border-white/10 bg-night-700/60 p-4 transition-colors hover:border-lilac/50 hover:bg-night-600"
+      className="flex items-center gap-4 rounded-2xl border border-white/10 bg-night-700/60 p-4 transition-[transform,background-color,border-color] duration-150 ease-out hover:border-lilac/50 hover:bg-night-600 active:scale-[0.98]"
     >
       <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/20 text-lilac">{icon}</span>
       <span className="min-w-0">

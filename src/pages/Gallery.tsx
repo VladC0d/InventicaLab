@@ -49,7 +49,7 @@ export default function Gallery() {
                 type="button"
                 aria-pressed={filter === f.value}
                 onClick={() => selectFilter(f.value)}
-                className={`min-h-[44px] rounded-full px-5 py-2 font-display font-semibold transition-colors ${
+                className={`min-h-[44px] rounded-full px-5 py-2 font-display font-semibold transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] ${
                   filter === f.value
                     ? 'bg-brand text-white'
                     : 'border border-white/15 text-white/75 hover:border-lilac hover:text-white'

@@ -57,7 +57,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
   })
 
   const roundButton =
-    'absolute z-10 inline-flex h-12 w-12 items-center justify-center rounded-full bg-night/80 text-white ring-1 ring-white/20 hover:bg-night'
+    'absolute z-10 inline-flex h-12 w-12 items-center justify-center rounded-full bg-night/80 text-white ring-1 ring-white/20 transition-[transform,background-color] duration-150 ease-out hover:bg-night active:scale-95'
 
   return (
     <motion.div
@@ -67,9 +67,8 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
       aria-label={`${item.alt} (${index + 1} din ${items.length})`}
       className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 md:p-10"
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      animate={{ opacity: 1, transition: { duration: 0.2, ease: 'easeOut' } }}
+      exit={{ opacity: 0, transition: { duration: 0.15, ease: 'easeOut' } }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <button ref={closeRef} type="button" onClick={onClose} aria-label="Închide" className={`${roundButton} right-4 top-4`}>
@@ -87,7 +86,12 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
         </>
       )}
 
-      <figure className="flex max-h-full w-full max-w-5xl flex-col items-center">
+      <motion.figure
+        className="flex max-h-full w-full max-w-5xl flex-col items-center"
+        initial={{ scale: 0.97, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1, transition: { duration: 0.25, ease: [0.23, 1, 0.32, 1] } }}
+        exit={{ scale: 0.98, opacity: 0, transition: { duration: 0.15, ease: 'easeOut' } }}
+      >
         <img
           src={item.src}
           alt={item.alt}
@@ -103,7 +107,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
             </span>
           )}
         </figcaption>
-      </figure>
+      </motion.figure>
     </motion.div>
   )
 }

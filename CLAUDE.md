@@ -82,6 +82,7 @@ La final: lista cu tot ce e `[DE COMPLETAT]`, pentru club.
 
 ## Note de lucru
 - **La mutarea pe domeniul propriu**, schimbă doar `site.url` din `src/content/site.ts`: canonical, sitemap, Open Graph și datele structurate se refac singure la build.
+- **Animații și interacțiuni:** curbe `ease-out` = `cubic-bezier(0.23,1,0.32,1)` și `ease-drawer` = `cubic-bezier(0.32,0.72,0,1)` (Tailwind). Butoanele se micșorează la apăsare (`active:scale-[0.97]`), iar hover-ul se aplică doar pe dispozitive cu mouse (`hoverOnlyWhenSupported`). Cardurile nu reacționează la hover, pentru că nu sunt clicabile. Ieșirile sunt mai rapide decât intrările (meniu 300/200 ms, Întrebări 250/180 ms). La schimbarea paginii, derularea sus e instantanee.
 - Placeholder-ele `TODO` / `TBC` din `src/content/todo.ts` sunt afișate pe site, evidențiate galben, prin componenta `Pending`.
 - Apariția la scroll (`Reveal`) e pur CSS (`animation-timeline: view()`), ca să nu poată rămâne conținut ascuns.
 - Când testezi derularea cu Playwright, folosește `behavior: 'instant'`: site-ul are `scroll-behavior: smooth`, iar fereastra de test merge uneori la ~2 FPS.

@@ -42,9 +42,9 @@ export default function Hero() {
 
       <div className="container relative grid items-center gap-12 py-14 md:grid-cols-[1.15fr_1fr] md:py-24">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
         >
           <p className="mb-5 font-display text-sm font-semibold uppercase tracking-[0.2em] text-aqua">
             {site.tagline}

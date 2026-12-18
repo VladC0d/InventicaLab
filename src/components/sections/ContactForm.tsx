@@ -143,7 +143,7 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-3xl border border-aqua/40 bg-aqua/10 p-6 md:p-8">
+      <div ref={statusRef} tabIndex={-1} role="status" className="enter-up rounded-3xl border border-aqua/40 bg-aqua/10 p-6 md:p-8">
         <CircleCheck className="h-10 w-10 text-aqua" aria-hidden />
         <h3 className="mt-4 text-2xl">{t.success.title}</h3>
         <p className="mt-2 text-white/80">{t.success.text}</p>
@@ -171,7 +171,7 @@ export default function ContactForm() {
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-2xl border border-rose-400/60 bg-rose-500/10 p-4 text-rose-100"
+          className="enter-up rounded-2xl border border-rose-400/60 bg-rose-500/10 p-4 text-rose-100"
         >
           <p className="font-display font-semibold">{t.errors.summary}</p>
           <ul className="mt-2 list-disc pl-5 text-sm">
@@ -346,7 +346,7 @@ export default function ContactForm() {
       </div>
 
       {fallback && (
-        <div ref={statusRef} tabIndex={-1} role="alert" className="rounded-2xl border border-sun/50 bg-sun/10 p-5">
+        <div ref={statusRef} tabIndex={-1} role="alert" className="enter-up rounded-2xl border border-sun/50 bg-sun/10 p-5">
           <p className="font-display text-lg font-semibold text-sun">{fallback.title}</p>
           <p className="mt-1 text-white/85">{fallback.text}</p>
           <Button href={waHref} variant="outline" className="mt-4">

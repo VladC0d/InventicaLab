@@ -36,9 +36,8 @@ function FaqEntry({ item, open, onToggle }: { item: FaqItem; open: boolean; onTo
             role="region"
             aria-labelledby={buttonId}
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
+            animate={{ height: 'auto', opacity: 1, transition: { duration: 0.25, ease: [0.23, 1, 0.32, 1] } }}
+            exit={{ height: 0, opacity: 0, transition: { duration: 0.18, ease: [0.23, 1, 0.32, 1] } }}
             className="overflow-hidden"
           >
             <p className="px-6 pb-6 text-white/80">

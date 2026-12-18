@@ -6,6 +6,9 @@ import Logo from '../ui/Logo'
 import Button from '../ui/Button'
 import { contact, ctaNav, mainNav } from '../../content/site'
 
+/** Curba de sertar (iOS): pornește repede și se așază lin. */
+const drawerEase = [0.32, 0.72, 0, 1] as const
+
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `block rounded-xl px-4 py-3 font-display text-lg font-medium transition-colors ${
     isActive ? 'bg-white/10 text-white' : 'text-white/75 hover:bg-white/5 hover:text-white'
@@ -78,9 +81,8 @@ export default function Header() {
               aria-hidden
               className="fixed inset-x-0 bottom-0 top-16 z-40 bg-black/60 md:top-20"
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              animate={{ opacity: 1, transition: { duration: 0.25, ease: 'easeOut' } }}
+              exit={{ opacity: 0, transition: { duration: 0.18, ease: 'easeOut' } }}
               onClick={() => setOpen(false)}
             />
             <motion.nav
@@ -88,9 +90,8 @@ export default function Header() {
               aria-label="Navigație principală"
               className="fixed bottom-0 left-0 top-16 z-50 w-full overflow-y-auto border-r border-white/10 bg-night shadow-2xl shadow-black/50 sm:w-80 md:top-20"
               initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
+              animate={{ x: 0, transition: { duration: 0.3, ease: drawerEase } }}
+              exit={{ x: '-100%', transition: { duration: 0.2, ease: drawerEase } }}
             >
               <ul className="flex flex-col gap-1 p-4">
                 {mainNav.map((item, i) => (
@@ -99,6 +100,7 @@ export default function Header() {
                       ref={i === 0 ? firstLinkRef : undefined}
                       to={item.to}
                       end={item.to === '/'}
+                      onClick={() => setOpen(false)}
                       className={linkClass}
                     >
                       {item.label}
@@ -106,7 +108,7 @@ export default function Header() {
                   </li>
                 ))}
                 <li className="mt-4 flex flex-col gap-3 px-1">
-                  <Button to={ctaNav.to} variant="accent">
+                  <Button to={ctaNav.to} variant="accent" onClick={() => setOpen(false)}>
                     {ctaNav.label}
                   </Button>
                   <Button href={contact.phoneHref} variant="outline">

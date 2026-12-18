@@ -12,11 +12,12 @@ export default function Layout() {
     if (hash) {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)))
       if (el) {
-        el.scrollIntoView()
+        el.scrollIntoView({ behavior: 'instant' })
         return
       }
     }
-    window.scrollTo(0, 0)
+    // `instant`: altfel scroll-behavior: smooth din CSS ar derula vizibil până sus
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, hash])
 
   return (

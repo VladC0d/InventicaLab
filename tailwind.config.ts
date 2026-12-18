@@ -1,6 +1,8 @@
 import type { Config } from 'tailwindcss'
 
 export default {
+  // hover: doar pe dispozitive care chiar au hover (pe telefon, un tap nu lasă butonul „ridicat”)
+  future: { hoverOnlyWhenSupported: true },
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     container: {
@@ -30,6 +32,11 @@ export default {
       },
       borderRadius: {
         '4xl': '2rem',
+      },
+      transitionTimingFunction: {
+        // ease-out puternic pentru interacțiuni; curba de sertar (iOS) pentru meniu
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        drawer: 'cubic-bezier(0.32, 0.72, 0, 1)',
       },
     },
   },

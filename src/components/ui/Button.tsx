@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 type Variant = 'primary' | 'accent' | 'outline'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-display text-base font-semibold transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 min-h-[44px]'
+  'inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-display text-base font-semibold transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] active:duration-100 min-h-[44px]'
 
 const variants: Record<Variant, string> = {
   primary: 'bg-brand text-white hover:bg-brand-dark shadow-lg shadow-brand/30',
@@ -16,7 +16,7 @@ type CommonProps = { children: ReactNode; variant?: Variant; className?: string 
 
 type ButtonProps = CommonProps &
   (
-    | { to: string; href?: never; onClick?: never; type?: never; disabled?: never }
+    | { to: string; href?: never; onClick?: () => void; type?: never; disabled?: never }
     | { href: string; to?: never; onClick?: never; type?: never; disabled?: never }
     | { onClick?: () => void; type?: 'button' | 'submit'; disabled?: boolean; to?: never; href?: never }
   )
@@ -27,7 +27,7 @@ export default function Button({ children, variant = 'primary', className, ...pr
 
   if (props.to !== undefined) {
     return (
-      <Link to={props.to} className={classes}>
+      <Link to={props.to} onClick={props.onClick} className={classes}>
         {children}
       </Link>
     )
@@ -49,7 +49,7 @@ export default function Button({ children, variant = 'primary', className, ...pr
       type={props.type ?? 'button'}
       onClick={props.onClick}
       disabled={props.disabled}
-      className={`${classes} disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0`}
+      className={`${classes} disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0 disabled:active:scale-100`}
     >
       {children}
     </button>

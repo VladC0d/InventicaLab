@@ -1,0 +1,67 @@
+# InventicaLab: site de prezentare
+
+Site pentru **InventicaLab**, un club de robotică pentru copii de 4–12 ani din Iași. Specificația completă este în [PROMPT-site-InventicaLab.md](PROMPT-site-InventicaLab.md) și are prioritate când apare o neclaritate.
+
+## Reguli de bază
+- Tot textul vizibil pe site este în **limba română**, cu diacritice corecte (ă, â, î, ș, ț).
+- **Nu inventa** prețuri, orar, traineri, premii, rezultate sau testimoniale. Pentru ce lipsește folosește `[DE COMPLETAT]`, iar pentru ce e doar o propunere `[DE CONFIRMAT]`.
+- Tot conținutul text stă în `src/content/*.ts`, nu în componente.
+- Cheia formularului se citește din `VITE_FORM_ENDPOINT` (env). Nu o scrie niciodată în cod.
+
+## Date client
+- Slogan: „Viitorul începe aici: Cu pași mici și idei mari 🚀”
+- Adresă: Șos. Nicolina nr. 15, Iași 700788
+- Telefon / WhatsApp: 0745 567 193 · `tel:+40745567193` · `https://wa.me/40745567193`
+- Email: agladi@yahoo.com
+- Facebook: https://www.facebook.com/p/InventicaLab-61576214098991/
+- Parteneri: Amazon Development Center Iași, Școala Primară EuroEd, EU CODEZ. Echipa de competiție: „Burnify”.
+
+## Stack
+React 18 + Vite + TypeScript · Tailwind CSS · React Router · Framer Motion (cu respectarea `prefers-reduced-motion`) · lucide-react · react-helmet-async · Formspree/Web3Forms · deploy pe Vercel (`vercel.json` cu rewrite SPA către `index.html`) · GitHub: **r3dcr0ks**
+
+## Identitate vizuală
+- Culori: fundal `#0E0B1A`, mov `#7C3AED`, mov deschis `#A78BFA`, alb `#FFFFFF`, accent galben `#FACC15` / turcoaz `#22D3EE`
+- Fonturi: Fredoka sau Baloo 2 pentru titluri, Nunito sau Inter pentru text
+- Motive grafice: linii de circuit cu noduri rotunde, colțuri rotunjite, mascota robot mov (clipește, iar antena se mișcă la hover)
+- Logo: `public/logo.svg` / `public/logo.png`, pe care îl furnizează clientul. Până atunci folosim un placeholder SVG.
+
+## Pagini
+`/` Acasă · `/despre` · `/programe` · `/competitii` · `/galerie` · `/evenimente` · `/intrebari` · `/contact` · politică de confidențialitate · 404 cu robotul „pierdut”
+Elemente globale: header sticky cu meniu hamburger, footer și buton plutitor WhatsApp pe mobil.
+
+## Structură
+```
+src/components/{layout,ui,sections}  src/pages  src/content  src/assets  src/styles  public/
+```
+Componente reutilizabile: `Button`, `Section`, `Card`, `CircuitDivider`, `RobotMascot`.
+
+## Calitate
+Design mobile-first (360 / 768 / 1280px+), contrast AA, `alt` la toate imaginile, navigare completă cu tastatura, focus vizibil, Lighthouse > 90 la toate categoriile, imagini WebP cu dimensiuni explicite, fără cod mort.
+
+## Etape (oprește-te după fiecare, ca utilizatorul să verifice)
+1. Setup: Vite, TS, Tailwind, Router, paleta, fonturile, header și footer, rutele goale
+2. Pagina Acasă, completă și animată (aici fixăm stilul vizual)
+3. Despre, Programe, Competiții, Galerie, Evenimente, Întrebări frecvente
+4. Contact: formular, hartă, butoanele WhatsApp și telefon, GDPR
+5. SEO, accesibilitate și performanță: meta, OG, sitemap, robots, 404, imagini
+6. Deploy: git, GitHub r3dcr0ks, Vercel, apoi linkul de preview
+
+La final: lista cu tot ce e `[DE COMPLETAT]`, pentru club.
+
+## Comenzi
+- `npm run dev` pornește serverul de dezvoltare
+- `npm run build` face build-ul de producție
+- `npm run preview` previzualizează build-ul
+
+## Status
+- [x] Etapa 1: Setup (Vite 8, React 18, TS, Tailwind 3, React Router 7, Framer Motion, Helmet; header, footer, buton WhatsApp, rute goale, 404)
+- [x] Etapa 2: Pagina Acasă (hero, De ce noi, grupe, Ne-am văzut recent, parteneri, CTA final). Meniul e hamburger în stânga sus pe toate ecranele, la cererea utilizatorului.
+- [x] Etapa 3: Despre, Programe, Competiții, Galerie, Evenimente, Întrebări
+  - Galeria e un **feed** cu ultimele 20 de postări de pe Facebook (`src/content/feed.ts`, poze în `public/galerie/feed/`), la cererea utilizatorului. Restul de ~124 de postări: din exportul oficial al paginii („Descarcă informațiile tale”), făcut de un admin al clubului.
+- [ ] Etapa 4: Contact (formular, hartă, WhatsApp, GDPR)
+
+## Note de lucru
+- Placeholder-ele `TODO` / `TBC` din `src/content/todo.ts` sunt afișate pe site, evidențiate galben, prin componenta `Pending`.
+- Apariția la scroll (`Reveal`) e pur CSS (`animation-timeline: view()`), ca să nu poată rămâne conținut ascuns.
+- Când testezi derularea cu Playwright, folosește `behavior: 'instant'`: site-ul are `scroll-behavior: smooth`, iar fereastra de test merge uneori la ~2 FPS.
+- Din postările de Facebook: InventicaLab e partener internațional și reprezentant oficial al României la WeDo International Robotics Competition 2027. Postările arată și trofee/diplome (Gold/Bronze Medal), WRO, Heraklion Arena și Prichindel Club, toate de confirmat cu clubul înainte de folosire pe pagina Competiții.

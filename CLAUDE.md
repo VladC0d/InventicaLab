@@ -71,7 +71,7 @@ La final: lista cu tot ce e `[DE COMPLETAT]`, pentru club.
 
 ### Continuare (PROMPT-continuare-InventicaLab.md)
 - [x] Pasul 1: conținutul real din `continut-sursa.md` în `src/content/*.ts`: povestea, misiunea, coordonatoarea, SISDE, grupele 4–7 / 8–13, formele de activitate (opționale, ateliere 40 lei, cluburi de vacanță, echipa de competiție), palmaresul ca cronologie, secțiunea „Romanian Traditions in Motion” cu campania, obiectivul WRO 2028 și WeDo 2027, pagina nouă `/parteneri` (locuri, parteneri, cei 8 sponsori), anunțul WRO pe Acasă. „Burnify” a fost scos.
-- [ ] Pasul 2: postările de Facebook pe site (Page Plugin sau Graph API)
+- [ ] Pasul 2: postările de Facebook pe site. Decizie: **fără Page Plugin**. Varianta aleasă e B2: un script zilnic (GitHub Actions) care citește postările prin Graph API, cu un token de pagină ținut ca secret GitHub, descarcă pozele în `public/galerie/feed/`, actualizează `src/content/feed.ts` și publică. Așteaptă rolul de admin pe pagina de Facebook. Până atunci feed-ul se actualizează manual.
 - [ ] Pasul 3: finisare (360 / 768 / 1280, Lighthouse, accesibilitate)
 - [~] Pasul 4: deploy. Proiectul Vercel `inventicalab` (echipa redcroks-3142) e legat de GitHub `VladC0d/InventicaLab`, ramura de producție `main`; adresa: https://inventicalab.vercel.app. Primul deploy e făcut din ramura `claude/upbeat-faraday-gplwho`. Rămân: Vercel Authentication (protecția) e pornită, deci site-ul cere login Vercel; `VITE_FORM_ENDPOINT` nesetat; domeniul inventicalab.ro nemutat.
 - [ ] Pasul 5: lista cu tot ce e `[DE COMPLETAT]` / `[DE CONFIRMAT]`

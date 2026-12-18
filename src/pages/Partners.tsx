@@ -27,7 +27,7 @@ function PartnerCard({ partner, icon: Icon }: { partner: Partner; icon: typeof M
 export default function Partners() {
   return (
     <>
-      <Seo title="Parteneri & Sponsori" path="/parteneri" description={p.intro} />
+      <Seo path="/parteneri" />
       <PageHero eyebrow="Parteneri & Sponsori" title="Împreună aducem robotica la copii" intro={p.intro} />
 
       <Section id="locuri" eyebrow={p.venues.eyebrow} title={p.venues.title}>

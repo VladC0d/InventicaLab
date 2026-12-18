@@ -13,7 +13,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 /**
  * Header cu meniu hamburger în stânga sus, pe toate dimensiunile de ecran.
- * Meniul se deschide ca un panou lateral din stânga.
+ * Meniul se deschide ca un panou lateral din stânga; cât e deschis, restul paginii e `inert`.
  */
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -36,9 +36,13 @@ export default function Header() {
     }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    // conținutul de sub meniu devine inactiv: Tab și cititoarele de ecran rămân în header și în meniu
+    const behind = Array.from(document.querySelectorAll<HTMLElement>('#main, body > #root footer, body > #root aside'))
+    behind.forEach((el) => (el.inert = true))
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      behind.forEach((el) => (el.inert = false))
     }
   }, [open])
 

@@ -29,7 +29,7 @@ export default function Contact() {
   const { street, city, postalCode } = contact.address
   return (
     <>
-      <Seo title="Contact & Înscriere" path="/contact" description={p.intro} />
+      <Seo path="/contact" />
       <PageHero eyebrow={p.heroEyebrow} title={p.heroTitle} intro={p.intro} />
 
       <section className="py-16 md:py-24">

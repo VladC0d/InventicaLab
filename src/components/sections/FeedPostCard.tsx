@@ -38,7 +38,21 @@ function tileClass(count: number, index: number) {
   return index < 2 ? 'col-span-3 aspect-square' : 'col-span-2 aspect-square'
 }
 
-function ImageGrid({ images, more, onOpen }: { images: FeedMedia[]; more?: number; onOpen: (i: number) => void }) {
+/** `priority`: postarea e vizibilă imediat la încărcare, deci prima poză nu se amână (LCP). */
+const loadingProps = (priority: boolean) =>
+  priority ? ({ loading: 'eager', fetchPriority: 'high' } as const) : ({ loading: 'lazy' } as const)
+
+function ImageGrid({
+  images,
+  more,
+  onOpen,
+  priority,
+}: {
+  images: FeedMedia[]
+  more?: number
+  onOpen: (i: number) => void
+  priority: boolean
+}) {
   return (
     <div className="grid grid-cols-6 gap-1 overflow-hidden rounded-2xl">
       {images.map((m, i) => (
@@ -54,7 +68,7 @@ function ImageGrid({ images, more, onOpen }: { images: FeedMedia[]; more?: numbe
             alt=""
             width={m.width}
             height={m.height}
-            loading="lazy"
+            {...loadingProps(priority && i === 0)}
             decoding="async"
             className={`w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
               images.length === 1 ? 'h-auto max-h-[640px]' : 'h-full'
@@ -71,7 +85,7 @@ function ImageGrid({ images, more, onOpen }: { images: FeedMedia[]; more?: numbe
   )
 }
 
-function VideoTile({ media, href }: { media: FeedMedia; href: string }) {
+function VideoTile({ media, href, priority }: { media: FeedMedia; href: string; priority: boolean }) {
   return (
     <a
       href={href}
@@ -85,7 +99,7 @@ function VideoTile({ media, href }: { media: FeedMedia; href: string }) {
         alt=""
         width={media.width}
         height={media.height}
-        loading="lazy"
+        {...loadingProps(priority)}
         decoding="async"
         className="h-[min(70vh,560px)] w-auto object-cover"
       />
@@ -105,9 +119,9 @@ function VideoTile({ media, href }: { media: FeedMedia; href: string }) {
   )
 }
 
-type FeedPostCardProps = { post: FeedPost; onOpenImage: (post: FeedPost, index: number) => void }
+type FeedPostCardProps = { post: FeedPost; onOpenImage: (post: FeedPost, index: number) => void; priority?: boolean }
 
-export default function FeedPostCard({ post, onOpenImage }: FeedPostCardProps) {
+export default function FeedPostCard({ post, onOpenImage, priority = false }: FeedPostCardProps) {
   const titleId = useId()
   const [expanded, setExpanded] = useState(false)
   const isLong = post.text.length > LONG_TEXT
@@ -157,8 +171,8 @@ export default function FeedPostCard({ post, onOpenImage }: FeedPostCardProps) {
         </div>
       )}
 
-      {images.length > 0 && <ImageGrid images={images} more={post.moreOnFacebook} onOpen={(i) => onOpenImage(post, i)} />}
-      {video && <VideoTile media={video} href={href} />}
+      {images.length > 0 && <ImageGrid images={images} more={post.moreOnFacebook} onOpen={(i) => onOpenImage(post, i)} priority={priority} />}
+      {video && <VideoTile media={video} href={href} priority={priority && images.length === 0} />}
 
       <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-sm">
         {post.moreOnFacebook ? <span className="text-white/60">{feedPage.moreCta(post.moreOnFacebook)}</span> : <span />}

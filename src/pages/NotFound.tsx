@@ -5,7 +5,7 @@ import RobotMascot from '../components/ui/RobotMascot'
 export default function NotFound() {
   return (
     <>
-      <Seo title="Pagină negăsită" path="/404" noindex />
+      <Seo path="/404" noindex />
       <section className="container flex flex-col items-center py-20 text-center md:py-28">
         <div className="group w-40 -rotate-12">
           <RobotMascot className="h-auto w-full opacity-90" />

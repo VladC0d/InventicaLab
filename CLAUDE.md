@@ -23,11 +23,11 @@ Site pentru **InventicaLab**, un club de robotică pentru copii de 4–12 ani di
 - Nu există o echipă „Burnify”: a fost o deducție greșită. Numele apare doar în textul original al unei postări din feed.
 
 ## Stack
-React 18 + Vite + TypeScript · Tailwind CSS · React Router · Framer Motion (cu respectarea `prefers-reduced-motion`) · lucide-react · react-helmet-async · Formspree/Web3Forms · deploy pe Vercel (`vercel.json` cu rewrite SPA către `index.html`) · GitHub: **r3dcr0ks**
+React 18 + Vite + TypeScript · Tailwind CSS · React Router · Framer Motion (cu respectarea `prefers-reduced-motion`) · lucide-react · react-helmet-async · Formspree/Web3Forms · deploy pe Vercel (`vercel.json` cu `cleanUrls`: fiecare rută are propriul `.html`, generat la build; o adresă necunoscută primește 404 real) · GitHub: **r3dcr0ks**
 
 ## Identitate vizuală
 - Culori: fundal `#0E0B1A`, mov `#7C3AED`, mov deschis `#A78BFA`, alb `#FFFFFF`, accent galben `#FACC15` / turcoaz `#22D3EE`
-- Fonturi: Fredoka sau Baloo 2 pentru titluri, Nunito sau Inter pentru text
+- Fonturi: **Baloo 2** pentru titluri (Fredoka nu are ă, ș, ț), Nunito pentru text. Titlurile sunt `font-bold`.
 - Motive grafice: linii de circuit cu noduri rotunde, colțuri rotunjite, mascota robot mov (clipește, iar antena se mișcă la hover)
 - Logo: `public/logo.svg` / `public/logo.png`, pe care îl furnizează clientul. Până atunci folosim un placeholder SVG.
 
@@ -72,11 +72,16 @@ La final: lista cu tot ce e `[DE COMPLETAT]`, pentru club.
 ### Continuare (PROMPT-continuare-InventicaLab.md)
 - [x] Pasul 1: conținutul real din `continut-sursa.md` în `src/content/*.ts`: povestea, misiunea, coordonatoarea, SISDE, grupele 4–7 / 8–13, formele de activitate (opționale, ateliere 40 lei, cluburi de vacanță, echipa de competiție), palmaresul ca cronologie, secțiunea „Romanian Traditions in Motion” cu campania, obiectivul WRO 2028 și WeDo 2027, pagina nouă `/parteneri` (locuri, parteneri, cei 8 sponsori), anunțul WRO pe Acasă. „Burnify” a fost scos.
 - [ ] Pasul 2: postările de Facebook pe site. Decizie: **fără Page Plugin**. Varianta aleasă e B2: un script zilnic (GitHub Actions) care citește postările prin Graph API, cu un token de pagină ținut ca secret GitHub, descarcă pozele în `public/galerie/feed/`, actualizează `src/content/feed.ts` și publică. Așteaptă rolul de admin pe pagina de Facebook. Până atunci feed-ul se actualizează manual.
-- [ ] Pasul 3: finisare (360 / 768 / 1280, Lighthouse, accesibilitate)
+- [x] Pasul 3 / Etapa 5: SEO, accesibilitate, viteză
+  - Titlul și descrierea fiecărei pagini stau în `src/content/pages.ts` (folosite de `Seo` și la build). La build, `vite.config.ts` scrie `despre.html`, `programe.html` etc. cu etichetele fiecărei pagini (pentru previzualizările Facebook/WhatsApp), plus `sitemap.xml`, `robots.txt`, `llms.txt` și datele structurate schema.org (EducationalOrganization).
+  - `public/og.png` (1200×630, previzualizarea linkurilor) și `public/apple-touch-icon.png` sunt generate cu robotul placeholder: de refăcut când vine logo-ul.
+  - Paginile (în afară de Acasă) se încarcă la cerere (`React.lazy`). Meniul deschis face restul paginii `inert`.
+  - Lighthouse mobil: 98–100 la performanță, 100 la accesibilitate, bune practici și SEO. axe: fără probleme pe toate paginile la 360 și 1280.
 - [~] Pasul 4: deploy. Proiectul Vercel `inventicalab` (echipa redcroks-3142) e legat de GitHub `VladC0d/InventicaLab`, ramura de producție `main`; adresa: https://inventicalab.vercel.app. Primul deploy e făcut din ramura `claude/upbeat-faraday-gplwho`. Rămân: Vercel Authentication (protecția) e pornită, deci site-ul cere login Vercel; `VITE_FORM_ENDPOINT` nesetat; domeniul inventicalab.ro nemutat.
 - [ ] Pasul 5: lista cu tot ce e `[DE COMPLETAT]` / `[DE CONFIRMAT]`
 
 ## Note de lucru
+- **La mutarea pe domeniul propriu**, schimbă doar `site.url` din `src/content/site.ts`: canonical, sitemap, Open Graph și datele structurate se refac singure la build.
 - Placeholder-ele `TODO` / `TBC` din `src/content/todo.ts` sunt afișate pe site, evidențiate galben, prin componenta `Pending`.
 - Apariția la scroll (`Reveal`) e pur CSS (`animation-timeline: view()`), ca să nu poată rămâne conținut ascuns.
 - Când testezi derularea cu Playwright, folosește `behavior: 'instant'`: site-ul are `scroll-behavior: smooth`, iar fereastra de test merge uneori la ~2 FPS.

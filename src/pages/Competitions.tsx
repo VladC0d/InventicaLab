@@ -25,7 +25,7 @@ export default function Competitions() {
 
   return (
     <>
-      <Seo title="Competiții & Palmares" path="/competitii" description={p.intro} />
+      <Seo path="/competitii" />
       <PageHero eyebrow="Competiții & Palmares" title="De la LEGO la competiții internaționale" intro={p.intro}>
         <dl className="mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
           {p.stats.map((s) => (

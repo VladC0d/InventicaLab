@@ -64,7 +64,7 @@ function GroupCard({ group }: { group: AgeGroup }) {
 export default function Programs() {
   return (
     <>
-      <Seo title="Programe" path="/programe" description={p.intro} />
+      <Seo path="/programe" />
       <PageHero eyebrow="Programe" title="Programe pe grupe de vârstă" intro={p.intro} />
 
       <section aria-label="Grupe de vârstă" className="py-16 md:py-24">

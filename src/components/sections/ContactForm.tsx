@@ -183,7 +183,7 @@ export default function ContactForm() {
                     e.preventDefault()
                     document.getElementById(id(f))?.focus()
                   }}
-                  className="rounded underline underline-offset-2 hover:text-white"
+                  className="inline-block rounded py-1 underline underline-offset-2 hover:text-white"
                 >
                   {errors[f]}
                 </a>

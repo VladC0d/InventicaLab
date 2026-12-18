@@ -6,7 +6,7 @@ import { privacyPage as p } from '../content/privacy'
 export default function Privacy() {
   return (
     <>
-      <Seo title="Politică de confidențialitate" path="/confidentialitate" description={p.intro} />
+      <Seo path="/confidentialitate" />
       <PageHero eyebrow="Legal" title="Politică de confidențialitate" intro={p.intro} />
 
       <section className="py-16 md:py-24">

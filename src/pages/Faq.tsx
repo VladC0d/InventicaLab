@@ -56,7 +56,7 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
   return (
     <>
-      <Seo title="Întrebări frecvente" path="/intrebari" description={p.intro} />
+      <Seo path="/intrebari" />
       <PageHero eyebrow="Întrebări frecvente" title="Întrebările părinților" intro={p.intro} />
 
       <section aria-label="Întrebări și răspunsuri" className="py-16 md:py-24">

@@ -11,7 +11,7 @@ import FinalCta from '../components/sections/FinalCta'
 export default function Home() {
   return (
     <>
-      <Seo title="Acasă" path="/" />
+      <Seo path="/" />
       <Hero />
       <CircuitDivider />
       <WhyUs />

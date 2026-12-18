@@ -15,7 +15,7 @@ const typeIcons: Record<EventType['icon'], typeof Bus> = { bus: Bus, tent: Tent,
 export default function Events() {
   return (
     <>
-      <Seo title="Evenimente" path="/evenimente" description={p.intro} />
+      <Seo path="/evenimente" />
       <PageHero eyebrow="Evenimente" title="Ateliere, vizite și cluburi de vacanță" intro={p.intro} />
 
       <Section id="activitati" eyebrow={p.types.eyebrow} title={p.types.title}>

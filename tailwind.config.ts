@@ -25,7 +25,7 @@ export default {
         aqua: '#22D3EE',
       },
       fontFamily: {
-        display: ['"Fredoka Variable"', 'ui-rounded', 'system-ui', 'sans-serif'],
+        display: ['"Baloo 2 Variable"', 'ui-rounded', 'system-ui', 'sans-serif'],
         sans: ['"Nunito Variable"', 'system-ui', 'sans-serif'],
       },
       borderRadius: {

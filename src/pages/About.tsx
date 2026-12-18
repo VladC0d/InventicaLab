@@ -17,7 +17,7 @@ export default function About() {
   const { street, city, postalCode } = contact.address
   return (
     <>
-      <Seo title="Despre noi" path="/despre" description={p.intro} />
+      <Seo path="/despre" />
       <PageHero eyebrow="Despre noi" title="Povestea InventicaLab" intro={p.intro} />
 
       <Section id="poveste" eyebrow={p.story.eyebrow} title={p.story.title}>

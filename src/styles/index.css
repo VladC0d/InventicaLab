@@ -11,7 +11,7 @@
     @apply bg-night font-sans text-white antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-semibold tracking-tight;
+    @apply font-display font-bold tracking-tight;
   }
   :focus-visible {
     @apply outline-none ring-2 ring-sun ring-offset-2 ring-offset-night;

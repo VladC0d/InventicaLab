@@ -37,7 +37,7 @@ export default function Gallery() {
 
   return (
     <>
-      <Seo title="Galerie" path="/galerie" description={p.intro} />
+      <Seo path="/galerie" />
       <PageHero eyebrow="Galerie" title="Din atelierele noastre" intro={p.intro} />
 
       <section aria-label="Postări" className="py-12 md:py-20">
@@ -61,9 +61,9 @@ export default function Gallery() {
           </div>
 
           <ul className="grid gap-6">
-            {visible.map((post) => (
+            {visible.map((post, i) => (
               <Reveal as="li" key={post.id}>
-                <FeedPostCard post={post} onOpenImage={openImage} />
+                <FeedPostCard post={post} onOpenImage={openImage} priority={i === 0} />
               </Reveal>
             ))}
           </ul>
